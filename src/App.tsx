@@ -222,7 +222,7 @@ const PRODUCTS: Prod[] = [
 
   // === HEALTH (sorted by min SRP) ===
   { id: "katlip", sec: "Health", name: "Katinko Minty Lip Balm", note: "Cooling Pinoy lip care", img: imgUrl("katinko_lipbalm.jpg"), optLabel: "Choose option", badge: "Tita's Pick ⭐", vars: [
-    { id: "kl-men", label: "Men's Minty 3g", srp: 15 },
+    { id: "kl-men", label: "Minty 3g (Blue)", srp: 15, img: imgUrl("variants/kl-men.jpg") },
     { id: "kl-pch", label: "Minty Peach 3g", srp: 19, img: imgUrl("variants/kl-pch.jpg") },
     { id: "kl-str", label: "Tinted Strawberry 3g", srp: 19, img: imgUrl("variants/kl-str.jpg") },
     { id: "kl-tri", label: "Trio Set", srp: 79, img: imgUrl("variants/kl-tri.jpg") },
