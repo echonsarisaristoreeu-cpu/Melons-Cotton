@@ -20,7 +20,7 @@ const imgUrl = (filename: string) => import.meta.env.BASE_URL + "images/" + file
 const IMG_STYLE: CSSProperties = { width: "100%", aspectRatio: "1 / 1", objectFit: "cover", display: "block" };
 
 type Sec = "Food" | "Beauty" | "Health" | "Accessories";
-interface Var { id: string; label: string; srp: number; warn?: string }
+interface Var { id: string; label: string; srp: number; warn?: string; img?: string }
 interface Prod {
   id: string;
   sec: Sec;
@@ -54,20 +54,20 @@ const PRODUCTS: Prod[] = [
     { id: "yema-1", label: "1 pc", srp: 5 },
   ] },
   { id: "pepero", sec: "Food", name: "Lotte Pepero", note: "Korean biscuit sticks", img: imgUrl("lotte_pepero.jpg"), optLabel: "Choose flavor", vars: [
-    { id: "pep-orig", label: "Original 47g", srp: 9 },
-    { id: "pep-fill", label: "Choco Filled 50g", srp: 9 },
-    { id: "pep-cook", label: "Choco Cookie", srp: 10 },
-    { id: "pep-straw", label: "Strawberry", srp: 10 },
-    { id: "pep-crun", label: "Crunchy", srp: 10 },
-    { id: "pep-alm", label: "Almond 32g", srp: 12 },
+    { id: "pep-orig", label: "Original 47g", srp: 9, img: imgUrl("variants/pep-orig.jpg") },
+    { id: "pep-fill", label: "Choco Filled 50g", srp: 9, img: imgUrl("variants/pep-fill.jpg") },
+    { id: "pep-cook", label: "Choco Cookie", srp: 10, img: imgUrl("variants/pep-cook.jpg") },
+    { id: "pep-straw", label: "Strawberry", srp: 10, img: imgUrl("variants/pep-straw.jpg") },
+    { id: "pep-crun", label: "Crunchy", srp: 10, img: imgUrl("variants/pep-crun.jpg") },
+    { id: "pep-alm", label: "Almond 32g", srp: 12, img: imgUrl("variants/pep-alm.jpg") },
   ] },
   { id: "oishi", sec: "Food", name: "Oishi Pillows & Sponge Crunch 80g", note: "Vietnam 80g packs", img: imgUrl("oishi_pillows.jpg"), optLabel: "Choose flavor", badge: "Best value", vars: [
-    { id: "oi-choc", label: "Chocolate", srp: 15 },
-    { id: "oi-coco", label: "Coconut Milk", srp: 15 },
-    { id: "oi-chsp", label: "Chocolate Sponge", srp: 15 },
-    { id: "oi-taro", label: "Taro", srp: 19 },
+    { id: "oi-choc", label: "Chocolate", srp: 15, img: imgUrl("variants/oi-choc.jpg") },
+    { id: "oi-coco", label: "Coconut Milk", srp: 15, img: imgUrl("variants/oi-coco.jpg") },
+    { id: "oi-chsp", label: "Chocolate Sponge", srp: 15, img: imgUrl("variants/oi-chsp.jpg") },
+    { id: "oi-taro", label: "Taro", srp: 19, img: imgUrl("variants/oi-taro.jpg") },
     { id: "oi-van", label: "Vanilla & Cream", srp: 22 },
-    { id: "oi-mat", label: "Matcha Sponge", srp: 22 },
+    { id: "oi-mat", label: "Matcha Sponge", srp: 22, img: imgUrl("variants/oi-mat.jpg") },
   ] },
   { id: "phmango", sec: "Food", name: "Philippine Brand Dried Mango Chips", note: "100g crispy mango chips", img: imgUrl("ph_mango_chips.jpg"), optLabel: "Option", vars: [
     { id: "phm-1", label: "100g", srp: 15 },
@@ -76,25 +76,25 @@ const PRODUCTS: Prod[] = [
     { id: "chahan-1", label: "3 sachets", srp: 19, warn: "Non-halal (pork extract)" },
   ] },
   { id: "meijibar", sec: "Food", name: "Meiji Chocolate Bar 50g", note: "Smooth Japanese chocolate", img: imgUrl("meiji_bars.jpg"), optLabel: "Choose flavor", japan: true, vars: [
-    { id: "mb-milk", label: "Milk", srp: 19 },
-    { id: "mb-hi", label: "HiMilk", srp: 19 },
-    { id: "mb-blk", label: "Black", srp: 19 },
-    { id: "mb-wht", label: "White", srp: 19 },
+    { id: "mb-milk", label: "Milk", srp: 19, img: imgUrl("variants/mb-milk.jpg") },
+    { id: "mb-hi", label: "HiMilk", srp: 19, img: imgUrl("variants/mb-hi.jpg") },
+    { id: "mb-blk", label: "Black", srp: 19, img: imgUrl("variants/mb-blk.jpg") },
+    { id: "mb-wht", label: "White", srp: 19, img: imgUrl("variants/mb-wht.jpg") },
   ] },
   { id: "nissin", sec: "Food", name: "Nissin Assari Oishii 60g Cup", note: "Japanese instant cup noodles", img: imgUrl("nissin_assari.jpg"), optLabel: "Choose flavor", japan: true, vars: [
-    { id: "nis-cur", label: "Curry", srp: 19, warn: "Non-halal (pork extract)" },
-    { id: "nis-reg", label: "Regular", srp: 19, warn: "Non-halal (pork extract)" },
-    { id: "nis-sea", label: "Seafood", srp: 19, warn: "Non-halal (pork extract)" },
-    { id: "nis-ssea", label: "Spicy Seafood", srp: 22, warn: "Non-halal (pork extract)" },
-    { id: "nis-tom", label: "Chili Tomato", srp: 22, warn: "Non-halal (pork extract)" },
+    { id: "nis-cur", label: "Curry", srp: 19, warn: "Non-halal (pork extract)", img: imgUrl("variants/nis-cur.jpg") },
+    { id: "nis-reg", label: "Regular", srp: 19, warn: "Non-halal (pork extract)", img: imgUrl("variants/nis-reg.jpg") },
+    { id: "nis-sea", label: "Seafood", srp: 19, warn: "Non-halal (pork extract)", img: imgUrl("variants/nis-sea.jpg") },
+    { id: "nis-ssea", label: "Spicy Seafood", srp: 22, warn: "Non-halal (pork extract)", img: imgUrl("variants/nis-ssea.jpg") },
+    { id: "nis-tom", label: "Chili Tomato", srp: 22, warn: "Non-halal (pork extract)", img: imgUrl("variants/nis-tom.jpg") },
   ] },
   { id: "piayaorig", sec: "Food", name: "BongBong's Piaya Original 190g", note: "Iloilo muscovado flatbread", img: imgUrl("piaya_original.jpg"), optLabel: "Option", vars: [
     { id: "po-1", label: "190g pack", srp: 22 },
   ] },
   { id: "meijinut", sec: "Food", name: "Meiji Nut Chocolates", note: "Almond & Macadamia boxes", img: imgUrl("meiji_nut_choco.jpg"), optLabel: "Choose flavor", japan: true, badge: "Tita's Pick ⭐", vars: [
-    { id: "mn-alm", label: "Almond 88g", srp: 22 },
+    { id: "mn-alm", label: "Almond 88g", srp: 22, img: imgUrl("variants/mn-alm.jpg") },
     { id: "mn-mac", label: "Macadamia 64g", srp: 22 },
-    { id: "mn-mat", label: "Almond Matcha", srp: 29 },
+    { id: "mn-mat", label: "Almond Matcha", srp: 29, img: imgUrl("variants/mn-mat.jpg") },
     { id: "mn-cac", label: "Scented Cacao", srp: 29 },
   ] },
   { id: "tuyo", sec: "Food", name: "Tuyo de Capiz 100g", note: "Capiz pasalubong dried fish", img: imgUrl("tuyo_de_capiz.jpg"), optLabel: "Option", vars: [
@@ -113,23 +113,23 @@ const PRODUCTS: Prod[] = [
     { id: "dilis-1", label: "250g", srp: 35 },
   ] },
   { id: "meito", sec: "Food", name: "Meito Japan Chocolates", note: "Assorted Japanese chocolates", img: imgUrl("meito_strawberry.jpg"), optLabel: "Choose flavor", japan: true, vars: [
-    { id: "mei-str", label: "Strawberry 129g", srp: 35 },
+    { id: "mei-str", label: "Strawberry 129g", srp: 35, img: imgUrl("variants/mei-str.jpg") },
     { id: "mei-alp", label: "Alphabet 123g", srp: 39 },
-    { id: "mei-liq", label: "Adult Liquor 96g", srp: 39, warn: "Contains alcohol" },
+    { id: "mei-liq", label: "Adult Liquor 96g", srp: 39, warn: "Contains alcohol", img: imgUrl("variants/mei-liq.jpg") },
   ] },
   { id: "kitkat", sec: "Food", name: "KitKat Japan Bag", note: "12 Japanese KitKat flavors", img: imgUrl("kitkat_japan.jpg"), optLabel: "Choose flavor", japan: true, badge: "Tita's Pick ⭐", vars: [
-    { id: "kk-mat", label: "Uji Matcha", srp: 35 },
-    { id: "kk-ori", label: "Original", srp: 35 },
-    { id: "kk-mld", label: "Mildly Sweet", srp: 35 },
-    { id: "kk-str", label: "Strawberry", srp: 39 },
-    { id: "kk-ora", label: "Choco Orange", srp: 39 },
-    { id: "kk-gat", label: "Strawberry Gateau", srp: 39 },
-    { id: "kk-mys", label: "Mystery Flavor", srp: 39 },
-    { id: "kk-ber", label: "Double Berry & Nuts", srp: 39 },
-    { id: "kk-stc", label: "Strawberry Choco", srp: 39 },
-    { id: "kk-spi", label: "Spider-Man NY Cheesecake", srp: 39 },
-    { id: "kk-72", label: "High Cacao 72%", srp: 55 },
-    { id: "kk-mil", label: "Iron with Milo", srp: 55 },
+    { id: "kk-mat", label: "Uji Matcha", srp: 35, img: imgUrl("variants/kk-mat.jpg") },
+    { id: "kk-ori", label: "Original", srp: 35, img: imgUrl("variants/kk-ori.jpg") },
+    { id: "kk-mld", label: "Mildly Sweet", srp: 35, img: imgUrl("variants/kk-mld.jpg") },
+    { id: "kk-str", label: "Strawberry", srp: 39, img: imgUrl("variants/kk-str.jpg") },
+    { id: "kk-ora", label: "Choco Orange", srp: 39, img: imgUrl("variants/kk-ora.jpg") },
+    { id: "kk-gat", label: "Strawberry Gateau", srp: 39, img: imgUrl("variants/kk-gat.jpg") },
+    { id: "kk-mys", label: "Mystery Flavor", srp: 39, img: imgUrl("variants/kk-mys.jpg") },
+    { id: "kk-ber", label: "Double Berry & Nuts", srp: 39, img: imgUrl("variants/kk-ber.jpg") },
+    { id: "kk-stc", label: "Strawberry Choco", srp: 39, img: imgUrl("variants/kk-stc.jpg") },
+    { id: "kk-spi", label: "Spider-Man NY Cheesecake", srp: 39, img: imgUrl("variants/kk-spi.jpg") },
+    { id: "kk-72", label: "High Cacao 72%", srp: 55, img: imgUrl("variants/kk-72.jpg") },
+    { id: "kk-mil", label: "Iron with Milo", srp: 55, img: imgUrl("variants/kk-mil.jpg") },
   ] },
   { id: "piayaube", sec: "Food", name: "BongBong's Ube Piaya 380g", note: "Big 380g ube flatbread pack", img: imgUrl("piaya_ube.jpg"), optLabel: "Option", vars: [
     { id: "pu-1", label: "380g pack", srp: 39 },
@@ -156,8 +156,8 @@ const PRODUCTS: Prod[] = [
     { id: "cow-1", label: "130g bar", srp: 19 },
   ] },
   { id: "vicebrow", sec: "Beauty", name: "Vice Co. On The Daily Brow Curve", note: "Precision brow pencil", img: imgUrl("vice_brow.jpg"), optLabel: "Choose shade", vars: [
-    { id: "vb-ash", label: "Ash Brown", srp: 29 },
-    { id: "vb-nat", label: "Natural Brown", srp: 29 },
+    { id: "vb-ash", label: "Ash Brown", srp: 29, img: imgUrl("variants/vb-ash.jpg") },
+    { id: "vb-nat", label: "Natural Brown", srp: 29, img: imgUrl("variants/vb-nat.jpg") },
   ] },
   { id: "cielo", sec: "Beauty", name: "Cielo Clear Jello Blush 4g", note: "Viral pH-adapting blush", img: imgUrl("cielo_jello_blush.jpg"), optLabel: "Option", badge: "Tita's Pick ⭐", vars: [
     { id: "cielo-1", label: "4g", srp: 35 },
@@ -167,13 +167,13 @@ const PRODUCTS: Prod[] = [
     { id: "bbb-nat", label: "Natural Brown", srp: 35 },
   ] },
   { id: "blklip", sec: "Beauty", name: "blk Pillow Matte Lipstick", note: "Soft-blur matte lipstick", img: imgUrl("blk_pillow_matte.jpg"), optLabel: "Choose shade", vars: [
-    { id: "bl-nut", label: "Nutmeg", srp: 35 },
-    { id: "bl-gin", label: "Ginger", srp: 35 },
-    { id: "bl-jel", label: "Jelly", srp: 35 },
-    { id: "bl-cha", label: "Chai", srp: 45 },
-    { id: "bl-ros", label: "Rosé", srp: 45 },
-    { id: "bl-pap", label: "Paprika", srp: 45 },
-    { id: "bl-fud", label: "Fudge", srp: 45 },
+    { id: "bl-nut", label: "Nutmeg", srp: 35, img: imgUrl("variants/bl-nut.jpg") },
+    { id: "bl-gin", label: "Ginger", srp: 35, img: imgUrl("variants/bl-gin.jpg") },
+    { id: "bl-jel", label: "Jelly", srp: 35, img: imgUrl("variants/bl-jel.jpg") },
+    { id: "bl-cha", label: "Chai", srp: 45, img: imgUrl("variants/bl-cha.jpg") },
+    { id: "bl-ros", label: "Rosé", srp: 45, img: imgUrl("variants/bl-ros.jpg") },
+    { id: "bl-pap", label: "Paprika", srp: 45, img: imgUrl("variants/bl-pap.jpg") },
+    { id: "bl-fud", label: "Fudge", srp: 45, img: imgUrl("variants/bl-fud.jpg") },
   ] },
   { id: "blkbrowbond", sec: "Beauty", name: "blk Universal Brow Bond", note: "Long-wear brow gel", img: imgUrl("blk_brow_bond.jpg"), optLabel: "Choose shade", vars: [
     { id: "bbo-clr", label: "Clear", srp: 39 },
@@ -185,16 +185,16 @@ const PRODUCTS: Prod[] = [
   ] },
   { id: "blkblush", sec: "Beauty", name: "blk Creamy All-Over Paint", note: "12 flattering shades", img: imgUrl("blk_blush.jpg"), optLabel: "Choose shade", badge: "Tita's Pick ⭐", vars: [
     { id: "baop-rosy", label: "Rosy Flush", srp: 45 },
-    { id: "baop-cher", label: "Cherry Heat", srp: 45 },
-    { id: "baop-berr", label: "Berry Pop", srp: 45 },
+    { id: "baop-cher", label: "Cherry Heat", srp: 45, img: imgUrl("variants/baop-cher.jpg") },
+    { id: "baop-berr", label: "Berry Pop", srp: 45, img: imgUrl("variants/baop-berr.jpg") },
     { id: "baop-ccru", label: "Cherry Crush", srp: 45 },
-    { id: "baop-nude", label: "Tropical Nude", srp: 45 },
+    { id: "baop-nude", label: "Tropical Nude", srp: 45, img: imgUrl("variants/baop-nude.jpg") },
     { id: "baop-melo", label: "Wonder Melon", srp: 45 },
-    { id: "baop-coco", label: "Coco Crush", srp: 45 },
-    { id: "baop-coas", label: "Coast", srp: 45 },
-    { id: "baop-summ", label: "Summer Haze", srp: 45 },
+    { id: "baop-coco", label: "Coco Crush", srp: 45, img: imgUrl("variants/baop-coco.jpg") },
+    { id: "baop-coas", label: "Coast", srp: 45, img: imgUrl("variants/baop-coas.jpg") },
+    { id: "baop-summ", label: "Summer Haze", srp: 45, img: imgUrl("variants/baop-summ.jpg") },
     { id: "baop-peac", label: "Peach Glow", srp: 45 },
-    { id: "baop-pink", label: "Pink Cloud", srp: 45 },
+    { id: "baop-pink", label: "Pink Cloud", srp: 45, img: imgUrl("variants/baop-pink.jpg") },
     { id: "baop-dais", label: "Daisies", srp: 45 },
   ] },
   { id: "blkmousse", sec: "Beauty", name: "blk Travel Mousse Color Whip", note: "Airy mousse compact (4 shades)", img: imgUrl("blk_mousse.jpg"), optLabel: "Choose shade", vars: [
@@ -208,11 +208,11 @@ const PRODUCTS: Prod[] = [
     { id: "be-nude", label: "Nude", srp: 49 },
   ] },
   { id: "vicepow", sec: "Beauty", name: "Vice Co. 4D Sheer Fix Powder", note: "Baked complexion powder (5 shades)", img: imgUrl("vice_powder.jpg"), optLabel: "Choose shade", vars: [
-    { id: "vp-lc", label: "Light Cool", srp: 49 },
-    { id: "vp-ln", label: "Light Neutral", srp: 49 },
-    { id: "vp-lmw", label: "Light Medium Warm", srp: 49 },
-    { id: "vp-lmc", label: "Light Medium Cool", srp: 49 },
-    { id: "vp-mw", label: "Medium Warm", srp: 49 },
+    { id: "vp-lc", label: "Light Cool", srp: 49, img: imgUrl("variants/vp-lc.jpg") },
+    { id: "vp-ln", label: "Light Neutral", srp: 49, img: imgUrl("variants/vp-ln.jpg") },
+    { id: "vp-lmw", label: "Light Medium Warm", srp: 49, img: imgUrl("variants/vp-lmw.jpg") },
+    { id: "vp-lmc", label: "Light Medium Cool", srp: 49, img: imgUrl("variants/vp-lmc.jpg") },
+    { id: "vp-mw", label: "Medium Warm", srp: 49, img: imgUrl("variants/vp-mw.jpg") },
   ] },
   { id: "blkprimer", sec: "Beauty", name: "blk Universal Matte Grip Primer", note: "Pore-blurring makeup grip", img: imgUrl("blk_primer.jpg"), optLabel: "Option", vars: [
     { id: "bp-1", label: "Primer", srp: 65 },
@@ -221,26 +221,26 @@ const PRODUCTS: Prod[] = [
   // === HEALTH (sorted by min SRP) ===
   { id: "katlip", sec: "Health", name: "Katinko Minty Lip Balm", note: "Cooling Pinoy lip care", img: imgUrl("katinko_lipbalm.jpg"), optLabel: "Choose option", badge: "Tita's Pick ⭐", vars: [
     { id: "kl-men", label: "Men's Minty 3g", srp: 15 },
-    { id: "kl-pch", label: "Minty Peach 3g", srp: 19 },
-    { id: "kl-str", label: "Tinted Strawberry 3g", srp: 19 },
-    { id: "kl-tri", label: "Trio Set", srp: 79 },
+    { id: "kl-pch", label: "Minty Peach 3g", srp: 19, img: imgUrl("variants/kl-pch.jpg") },
+    { id: "kl-str", label: "Tinted Strawberry 3g", srp: 19, img: imgUrl("variants/kl-str.jpg") },
+    { id: "kl-tri", label: "Trio Set", srp: 79, img: imgUrl("variants/kl-tri.jpg") },
   ] },
   { id: "vicks", sec: "Health", name: "Vicks Japan Throat Candy 70g", note: "Soothing Japanese throat drops", img: imgUrl("vicks_japan.jpg"), optLabel: "Choose flavor", japan: true, vars: [
-    { id: "vk-grp", label: "Mix Grapes", srp: 35 },
-    { id: "vk-cit", label: "Mix Citrus", srp: 35 },
-    { id: "vk-uns", label: "Unsweetened", srp: 35 },
+    { id: "vk-grp", label: "Mix Grapes", srp: 35, img: imgUrl("variants/vk-grp.jpg") },
+    { id: "vk-cit", label: "Mix Citrus", srp: 35, img: imgUrl("variants/vk-cit.jpg") },
+    { id: "vk-uns", label: "Unsweetened", srp: 35, img: imgUrl("variants/vk-uns.jpg") },
   ] },
   { id: "itoen", sec: "Health", name: "Ito En Oi Ocha Matcha Green Tea", note: "20 teabags, Japanese green tea", img: imgUrl("ito_en_oi_ocha.jpg"), optLabel: "Option", japan: true, vars: [
     { id: "ito-1", label: "20 teabags", srp: 35 },
   ] },
   { id: "katcharm", sec: "Health", name: "Katinko Charm Pouch", note: "Cute bag charm + Katinko essentials", img: imgUrl("katinko_charm_pouch.jpg"), optLabel: "Choose scent", badge: "Tita's Pick ⭐", vars: [
-    { id: "kc-ori", label: "Original", srp: 45 },
-    { id: "kc-lav", label: "Lavender", srp: 45 },
-    { id: "kc-pep", label: "Peppermint", srp: 45 },
+    { id: "kc-ori", label: "Original", srp: 45, img: imgUrl("variants/kc-ori.jpg") },
+    { id: "kc-lav", label: "Lavender", srp: 45, img: imgUrl("variants/kc-lav.jpg") },
+    { id: "kc-pep", label: "Peppermint", srp: 45, img: imgUrl("variants/kc-pep.jpg") },
   ] },
   { id: "paragis", sec: "Health", name: "Chef Ayb's Paragis Tea", note: "Pinoy herbal wellness tea", img: imgUrl("chef_aybs_paragis.jpg"), optLabel: "Choose pack", vars: [
-    { id: "par-mg", label: "Moringa & Guyabano (20 sachets)", srp: 65 },
-    { id: "par-3x", label: "Triple Paragis (30 sachets)", srp: 109 },
+    { id: "par-mg", label: "Moringa & Guyabano (20 sachets)", srp: 65, img: imgUrl("variants/par-mg.jpg") },
+    { id: "par-3x", label: "Triple Paragis (30 sachets)", srp: 109, img: imgUrl("variants/par-3x.jpg") },
   ] },
 
   // === ACCESSORIES (sorted by min SRP) ===
@@ -267,22 +267,22 @@ const PRODUCTS: Prod[] = [
     { id: "oma-4", label: "Gold Cat", srp: 10 },
   ] },
   { id: "minisnack", sec: "Accessories", name: "Mini Pinoy Snacks & Noodles Keychains", note: "28 designs · 10 AED each or 3 for 25 AED", img: imgUrl("mini_snack_keychains.jpg"), optLabel: "Choose design", badge: "Best value", vars: [
-    { id: "ms-1", label: "Snack Design (13 styles)", srp: 10 },
-    { id: "ms-2", label: "Noodle Design (15 styles)", srp: 10 },
+    { id: "ms-1", label: "Snack Design (13 styles)", srp: 10, img: imgUrl("variants/ms-1.jpg") },
+    { id: "ms-2", label: "Noodle Design (15 styles)", srp: 10, img: imgUrl("variants/ms-2.jpg") },
     { id: "ms-3", label: "Bundle of 3 Designs", srp: 25 },
   ] },
   { id: "aquaflaskk", sec: "Accessories", name: "AquaFlask Cuties Keychain", note: "11 pastel colors", img: imgUrl("aquaflask_keychain.jpg"), optLabel: "Choose color", vars: [
-    { id: "afk-sea", label: "Sea Salt", srp: 49 },
+    { id: "afk-sea", label: "Sea Salt", srp: 49, img: imgUrl("variants/afk-sea.jpg") },
     { id: "afk-lav", label: "Lavender", srp: 49 },
-    { id: "afk-pnk", label: "Blush Pink", srp: 49 },
+    { id: "afk-pnk", label: "Blush Pink", srp: 49, img: imgUrl("variants/afk-pnk.jpg") },
     { id: "afk-mnt", label: "Mint", srp: 49 },
     { id: "afk-oth", label: "Other Color (note in WA)", srp: 49 },
   ] },
   { id: "toteclassic", sec: "Accessories", name: "Trader Joe's Canvas Tote (Classic)", note: "Viral tita tote bag", img: imgUrl("trader_joes_classic.jpg"), optLabel: "Choose size & color", badge: "Tita's Pick ⭐", vars: [
-    { id: "tjc-mg", label: "Mini 34cm – Green", srp: 55 },
-    { id: "tjc-mb", label: "Mini 34cm – Blue", srp: 55 },
-    { id: "tjc-mr", label: "Mini 34cm – Red", srp: 55 },
-    { id: "tjc-lp", label: "Large 51cm – Purple", srp: 75 },
+    { id: "tjc-mg", label: "Mini 34cm – Green", srp: 55, img: imgUrl("variants/tjc-mg.jpg") },
+    { id: "tjc-mb", label: "Mini 34cm – Blue", srp: 55, img: imgUrl("variants/tjc-mb.jpg") },
+    { id: "tjc-mr", label: "Mini 34cm – Red", srp: 55, img: imgUrl("variants/tjc-mr.jpg") },
+    { id: "tjc-lp", label: "Large 51cm – Purple", srp: 75, img: imgUrl("variants/tjc-lp.jpg") },
   ] },
   { id: "totestripe", sec: "Accessories", name: "Trader Joe's Canvas Tote (Pastel Stripe)", note: "Soft pastel stripe edition", img: imgUrl("trader_joes_stripe.jpg"), optLabel: "Choose size & color", badge: "Tita's Pick ⭐", vars: [
     { id: "tjs-33k", label: "33cm – Khaki", srp: 59 },
@@ -292,15 +292,15 @@ const PRODUCTS: Prod[] = [
     { id: "tjs-51k", label: "51cm – Khaki", srp: 79 },
     { id: "tjs-51u", label: "51cm – Purple", srp: 79 },
     { id: "tjs-51p", label: "51cm – Pink", srp: 79 },
-    { id: "tjs-51b", label: "51cm – Blue", srp: 79 },
+    { id: "tjs-51b", label: "51cm – Blue", srp: 79, img: imgUrl("variants/tjs-51b.jpg") },
     { id: "tjs-51g", label: "51cm – Green", srp: 79 },
   ] },
   { id: "tumbler", sec: "Accessories", name: "AquaFlask FlipSip Colorwave Tumbler", note: "Insulated stainless tumbler", img: imgUrl("aquaflask_tumbler.jpg"), optLabel: "Choose size & color", vars: [
     { id: "tum-18", label: "18oz Butter Truffle", srp: 109 },
-    { id: "tum-14", label: "14oz Butter Truffle", srp: 109 },
+    { id: "tum-14", label: "14oz Butter Truffle", srp: 109, img: imgUrl("variants/tum-14.jpg") },
     { id: "tum-22", label: "22oz (5 colors)", srp: 119 },
     { id: "tum-40s", label: "40oz Standard (10 colors)", srp: 139 },
-    { id: "tum-40p", label: "40oz Premium (Bloom/Gleam/Glow Up)", srp: 149 },
+    { id: "tum-40p", label: "40oz Premium (Bloom/Gleam/Glow Up)", srp: 149, img: imgUrl("variants/tum-40p.jpg") },
   ] },
 ];
 
@@ -410,7 +410,7 @@ function Pill(props: { bg: string; children: ReactNode; style?: CSSProperties })
 
 export default function App() {
   const [tab, setTab] = useState<"boxes" | "shop" | "miles" | "faq">("boxes");
-  const [secFilter, setSecFilter] = useState<"All" | Sec>("Food");
+  const [secFilter, setSecFilter] = useState<"All" | Sec>("All");
   const [tierId, setTierId] = useState<"lite" | "treat" | "queen">("treat");
   const [boxItems, setBoxItems] = useState<string[]>([]);
   const [singles, setSingles] = useState<Record<string, number>>({});
@@ -562,7 +562,7 @@ export default function App() {
       <div key={p.id} className="mc-card" style={{ ...card, padding: 10, minWidth: 0, overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "space-between", borderColor: (mode === "shop" ? q > 0 : inBoxCount > 0) ? C.gold : C.honey, borderWidth: (mode === "shop" ? q > 0 : inBoxCount > 0) ? 3 : 2 }}>
         <div>
           <div style={{ position: "relative", borderRadius: 16, overflow: "hidden", background: C.cream, marginBottom: 8 }}>
-            <img src={p.img} alt={p.name} loading="lazy" decoding="async" style={IMG_STYLE} />
+            <img src={v.img || p.img} alt={p.name + " — " + v.label} loading="lazy" decoding="async" style={IMG_STYLE} />
             {p.badge ? <div style={{ position: "absolute", top: 6, left: 6 }}><Pill bg={p.badge.includes("Pick") ? C.butter : C.honey}>{p.badge}</Pill></div> : null}
             {p.japan ? <div style={{ position: "absolute", bottom: 6, right: 6 }}><Pill bg={C.white} style={{ border: "1px solid " + C.gold }}>Sourced from Japan 🇯🇵</Pill></div> : null}
           </div>
