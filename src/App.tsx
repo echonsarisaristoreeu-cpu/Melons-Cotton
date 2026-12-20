@@ -1,5 +1,5 @@
-import { useState, useRef } from "react";
-import type { ChangeEvent, CSSProperties, ReactNode } from "react";
+import { useState, useRef, useEffect } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 const C = {
   honey: "#CFE8C4",
@@ -420,8 +420,18 @@ export default function App() {
   const [memberBalance] = useState(60); // sample member balance for 50-mile redemption demo
   const [daysToReset] = useState(() => Math.max(0, Math.ceil((new Date("2027-06-01T00:00:00+04:00").getTime() - Date.now()) / 86400000)));
   const [openFaq, setOpenFaq] = useState<number>(0);
+  const [openSelect, setOpenSelect] = useState<string | null>(null);
   const [say, setSay] = useState("Hi bes! Welcome to New Year Drop 2027 🎆");
   const topRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!openSelect) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenSelect(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [openSelect]);
 
   const tier = BOX_TIERS.find((t) => t.id === tierId) || BOX_TIERS[1];
 
@@ -562,11 +572,21 @@ export default function App() {
           {p.vars.length > 4 ? (
             <div style={{ marginTop: 6 }}>
               <div style={{ fontSize: 9, fontWeight: 900, color: C.soft, marginBottom: 3 }}>{p.optLabel}</div>
-              <select value={v.id} onChange={(e: ChangeEvent<HTMLSelectElement>) => setChosenVar({ ...chosenVar, [p.id]: e.target.value })} aria-label={p.optLabel} style={{ width: "100%", maxWidth: "100%", minWidth: 0, boxSizing: "border-box", background: C.cream, color: C.ink, border: "2px solid " + C.gold, borderRadius: 12, padding: "7px 8px", fontFamily: FONT, fontWeight: 800, fontSize: 12 }}>
-                {p.vars.map((x) => (
-                  <option key={x.id} value={x.id}>{x.label} · {x.srp} AED</option>
-                ))}
-              </select>
+              <div style={{ position: "relative" }}>
+                <button type="button" aria-label={p.optLabel} aria-expanded={openSelect === p.id} onClick={() => setOpenSelect(openSelect === p.id ? null : p.id)} style={{ width: "100%", maxWidth: "100%", minWidth: 0, boxSizing: "border-box", background: C.cream, color: C.ink, border: "2px solid " + C.gold, borderRadius: 12, padding: "7px 8px", fontFamily: FONT, fontWeight: 800, fontSize: 12, display: "flex", alignItems: "center", gap: 6, textAlign: "left", cursor: "pointer" }}>
+                  <span style={{ flex: 1, minWidth: 0, whiteSpace: "normal", lineHeight: 1.25 }}>{v.label}</span>
+                  <span aria-hidden="true">{openSelect === p.id ? "▲" : "▼"}</span>
+                </button>
+                {openSelect === p.id ? (
+                  <div role="listbox" aria-label={p.optLabel} style={{ marginTop: 4, background: C.white, border: "2px solid " + C.gold, borderRadius: 12, overflow: "hidden" }}>
+                    {p.vars.map((x) => (
+                      <button key={x.id} type="button" role="option" aria-selected={x.id === v.id} onClick={() => { setChosenVar({ ...chosenVar, [p.id]: x.id }); setOpenSelect(null); }} style={{ display: "block", width: "100%", textAlign: "left", background: x.id === v.id ? C.butter : C.white, color: C.ink, border: "none", borderBottom: "1px solid rgba(91,70,54,.08)", padding: "7px 8px", fontFamily: FONT, fontWeight: 800, fontSize: 11, cursor: "pointer", whiteSpace: "normal", lineHeight: 1.25 }}>
+                        {x.label} · {x.srp} AED
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
             </div>
           ) : p.vars.length > 1 ? (
             <div style={{ marginTop: 6 }}>
@@ -671,7 +691,7 @@ export default function App() {
                 const active = t.id === tierId;
                 return (
                   <div key={t.id} style={{ ...card, position: "relative", borderColor: active ? C.ink : t.ribbon, borderWidth: active ? 3 : 2, background: active ? C.butter : C.white }}>
-                    <div style={{ position: "absolute", top: 10, right: -4, background: t.ribbon, fontSize: 10, fontWeight: 900, padding: "3px 12px", borderRadius: "999px 0 0 999px" }}>🎀 {t.ribbonName}</div>
+                    <div style={{ position: "absolute", top: 10, right: 8, background: t.ribbon, fontSize: 10, fontWeight: 900, padding: "3px 12px", borderRadius: 999 }}>🎀 {t.ribbonName}</div>
                     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                       <div style={{ width: 46, height: 46, borderRadius: 16, background: t.ribbon, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24 }}>{t.emoji}</div>
                       <div>
@@ -717,9 +737,9 @@ export default function App() {
                     const info = VMAP[vid];
                     if (!info) return null;
                     return (
-                      <div key={idx} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 11, fontWeight: 800, padding: "4px 0", borderBottom: "1px dashed rgba(91,70,54,.12)" }}>
-                        <span>{idx + 1}. {info.p.name} ({info.v.label})</span>
-                        <span>{info.v.srp} AED <button onClick={() => removeBoxItem(idx)} style={{ background: "none", border: "none", color: "#B5543A", fontWeight: 900, cursor: "pointer", marginLeft: 4 }}>✕</button></span>
+                      <div key={idx} style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8, fontSize: 11, fontWeight: 800, padding: "4px 0", borderBottom: "1px dashed rgba(91,70,54,.12)" }}>
+                        <span style={{ minWidth: 0, flex: 1 }}>{idx + 1}. {info.p.name} ({info.v.label})</span>
+                        <span style={{ flexShrink: 0, whiteSpace: "nowrap" }}>{info.v.srp} AED <button onClick={() => removeBoxItem(idx)} style={{ background: "none", border: "none", color: "#B5543A", fontWeight: 900, cursor: "pointer", marginLeft: 4 }}>✕</button></span>
                       </div>
                     );
                   })}
@@ -867,8 +887,9 @@ export default function App() {
             </div>
           </div>
 
-          <a href={waUrl} target="_blank" rel="noopener noreferrer" className="mc-btn" style={{ display: "block", textAlign: "center", textDecoration: "none", marginTop: 10, ...btn("#25D366", { color: C.white, borderColor: "#1DA851", fontSize: 14, padding: "12px 16px" }) }}>
-            💬 Send Order on WhatsApp (+971 56 492 0575)
+          <a href={waUrl} target="_blank" rel="noopener noreferrer" className="mc-btn" style={{ display: "block", textAlign: "center", textDecoration: "none", marginTop: 10, ...btn("#25D366", { color: C.white, borderColor: "#1DA851", fontSize: 14, padding: "12px 16px", lineHeight: 1.3 }) }}>
+            💬 Send Order on WhatsApp<br />
+            <span style={{ whiteSpace: "nowrap" }}>(+971 56 492 0575)</span>
           </a>
           <div style={{ fontSize: 10, color: C.soft, fontWeight: 700, textAlign: "center", marginTop: 6 }}>
             Pre-order only · Full payment via Bank Transfer, Ziina or GCash before Sun, Dec 27 · UAE Delivery Jan 5–6, 2027.
