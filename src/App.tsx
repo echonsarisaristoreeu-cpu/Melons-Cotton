@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import type { CSSProperties, ReactNode } from "react";
+import { InvoiceActions, InvoiceCustomerForm } from "./InvoicePanel";
+import type { InvoiceCustomer, InvoiceLine, InvoicePayload } from "./invoice";
 
 const C = {
   honey: "#CFE8C4",
@@ -422,6 +424,7 @@ export default function App() {
   const [openFaq, setOpenFaq] = useState<number>(0);
   const [openSelect, setOpenSelect] = useState<string | null>(null);
   const [say, setSay] = useState("Hi bes! Welcome to New Year Drop 2027 🎆");
+  const [invoiceCustomer, setInvoiceCustomer] = useState<InvoiceCustomer>({ name: "", phone: "", emirate: "", address: "" });
   const topRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -517,6 +520,65 @@ export default function App() {
   waLines.push("💰 Total: " + grandTotal + " AED");
   if (member) waLines.push("✈️ Budol Miles to earn: +" + earnedMiles + " miles");
   const waUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(waLines.join("\n"));
+
+  const invoiceLines: InvoiceLine[] = [];
+  const boxCounts: Record<string, number> = {};
+  boxItems.forEach((vid) => {
+    boxCounts[vid] = (boxCounts[vid] || 0) + 1;
+  });
+  Object.keys(boxCounts).forEach((vid) => {
+    const info = VMAP[vid];
+    if (!info) return;
+    const qty = boxCounts[vid];
+    invoiceLines.push({
+      name: info.p.name,
+      variant: info.v.label,
+      qty,
+      unitPrice: info.v.srp,
+      lineTotal: info.v.srp * qty,
+      group: "box",
+    });
+  });
+  singleKeys.forEach((k) => {
+    const info = VMAP[k];
+    invoiceLines.push({
+      name: info.p.name,
+      variant: info.v.label,
+      qty: singles[k],
+      unitPrice: info.v.srp,
+      lineTotal: info.v.srp * singles[k],
+      group: "single",
+    });
+  });
+  const shippingLabel = freeShipByBox
+    ? "FREE via " + tier.name
+    : afterMiles >= FREE_AT
+      ? "FREE (order 200+ AED)"
+      : delivery === 0
+        ? "FREE"
+        : "20 AED (orders under 200 AED)";
+  const invoicePayload: InvoicePayload = {
+    customer: { name: "", phone: "", emirate: "", address: "" },
+    box: boxItems.length > 0 ? {
+      tierName: tier.name,
+      emoji: tier.emoji,
+      itemCount: boxItems.length,
+      minItems: tier.minItems,
+      qualified: boxQualified,
+      discountPct: tier.discountPct,
+      discountAed: boxDiscount,
+      freebies: tier.freebies,
+      freeShip: tier.freeShip,
+    } : null,
+    lines: invoiceLines,
+    boxRaw: boxRawTotal,
+    singlesTotal,
+    milesOff,
+    delivery,
+    shippingLabel,
+    totalDue: grandTotal,
+    logoSrc: imgUrl("melons-cotton-logo.jpg"),
+  };
 
   const btn = (bg: string, extra?: CSSProperties): CSSProperties => ({
     background: bg,
@@ -908,10 +970,18 @@ export default function App() {
             </div>
           </div>
 
+          <InvoiceCustomerForm customer={invoiceCustomer} onChange={setInvoiceCustomer} />
+
           <a href={waUrl} target="_blank" rel="noopener noreferrer" className="mc-btn" style={{ display: "block", textAlign: "center", textDecoration: "none", marginTop: 10, ...btn("#25D366", { color: C.white, borderColor: "#1DA851", fontSize: 14, padding: "12px 16px", lineHeight: 1.3 }) }}>
             💬 Send Order on WhatsApp<br />
             <span style={{ whiteSpace: "nowrap" }}>(+971 56 492 0575)</span>
           </a>
+          <InvoiceActions
+            canCheckout={boxItems.length > 0 || singlesCount > 0}
+            payload={invoicePayload}
+            customer={invoiceCustomer}
+            btn={btn}
+          />
           <div style={{ fontSize: 10, color: C.soft, fontWeight: 700, textAlign: "center", marginTop: 6 }}>
             Pre-order only · Full payment via Bank Transfer, Ziina or GCash before Sun, Dec 27 · UAE Delivery Jan 5–6, 2027.
           </div>
