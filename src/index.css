@@ -46,6 +46,12 @@ a {
   overflow-x: clip;
 }
 
+.mc-variant-list {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
 @media print {
   body {
     background: #fff;

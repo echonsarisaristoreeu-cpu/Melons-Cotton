@@ -95,7 +95,7 @@ const PRODUCTS: Prod[] = [
   ] },
   { id: "meijinut", sec: "Food", name: "Meiji Nut Chocolates", note: "Almond & Macadamia boxes", img: imgUrl("meiji_nut_choco.jpg"), optLabel: "Choose flavor", japan: true, badge: "Tita's Pick ⭐", vars: [
     { id: "mn-alm", label: "Almond 88g", srp: 22, img: imgUrl("variants/mn-alm.jpg") },
-    { id: "mn-mac", label: "Macadamia 64g", srp: 22 },
+    { id: "mn-mac", label: "Macadamia 64g", srp: 22, img: imgUrl("variants/mn-mac.jpg") },
     { id: "mn-mat", label: "Almond Matcha", srp: 29, img: imgUrl("variants/mn-mat.jpg") },
     { id: "mn-cac", label: "Scented Cacao", srp: 29 },
   ] },
@@ -116,7 +116,7 @@ const PRODUCTS: Prod[] = [
   ] },
   { id: "meito", sec: "Food", name: "Meito Japan Chocolates", note: "Assorted Japanese chocolates", img: imgUrl("meito_strawberry.jpg"), optLabel: "Choose flavor", japan: true, vars: [
     { id: "mei-str", label: "Strawberry 129g", srp: 35, img: imgUrl("variants/mei-str.jpg") },
-    { id: "mei-alp", label: "Alphabet 123g", srp: 39 },
+    { id: "mei-alp", label: "Alphabet 123g", srp: 39, img: imgUrl("variants/mei-alp.jpg") },
     { id: "mei-liq", label: "Adult Liquor 96g", srp: 39, warn: "Contains alcohol", img: imgUrl("variants/mei-liq.jpg") },
   ] },
   { id: "kitkat", sec: "Food", name: "KitKat Japan Bag", note: "12 Japanese KitKat flavors", img: imgUrl("kitkat_japan.jpg"), optLabel: "Choose flavor", japan: true, badge: "Tita's Pick ⭐", vars: [
@@ -269,40 +269,94 @@ const PRODUCTS: Prod[] = [
     { id: "oma-4", label: "Gold Cat", srp: 10 },
   ] },
   { id: "minisnack", sec: "Accessories", name: "Mini Pinoy Snacks & Noodles Keychains", note: "28 designs · 10 AED each or 3 for 25 AED", img: imgUrl("mini_snack_keychains.jpg"), optLabel: "Choose design", badge: "Best value", vars: [
-    { id: "ms-1", label: "Snack Design (13 styles)", srp: 10, img: imgUrl("variants/ms-1.jpg") },
-    { id: "ms-2", label: "Noodle Design (15 styles)", srp: 10, img: imgUrl("variants/ms-2.jpg") },
-    { id: "ms-3", label: "Bundle of 3 Designs", srp: 25 },
+    { id: "ms-d01", label: "Cheese Ring", srp: 10, img: imgUrl("variants/ms-d01.jpg") },
+    { id: "ms-d02", label: "Chippy", srp: 10, img: imgUrl("variants/ms-d02.jpg") },
+    { id: "ms-d03", label: "Pillows", srp: 10, img: imgUrl("variants/ms-d03.jpg") },
+    { id: "ms-d04", label: "Clover Chips", srp: 10, img: imgUrl("variants/ms-d04.jpg") },
+    { id: "ms-d05", label: "Lucky Me Pancit Canton", srp: 10, img: imgUrl("variants/ms-d05.jpg") },
+    { id: "ms-d06", label: "Oishi Prawn Crackers", srp: 10, img: imgUrl("variants/ms-d06.jpg") },
+    { id: "ms-d07", label: "Lucky Me Pancit Canton (alt photo)", srp: 10, img: imgUrl("variants/ms-d07.jpg") },
+    { id: "ms-d08", label: "Vcut", srp: 10, img: imgUrl("variants/ms-d08.jpg") },
+    { id: "ms-d09", label: "Clover", srp: 10, img: imgUrl("variants/ms-d09.jpg") },
+    { id: "ms-d10", label: "Cheezy Green", srp: 10, img: imgUrl("variants/ms-d10.jpg") },
+    { id: "ms-d11", label: "Cheezy Blue", srp: 10, img: imgUrl("variants/ms-d11.jpg") },
+    { id: "ms-d12", label: "Snack Packet", srp: 10, img: imgUrl("variants/ms-d12.jpg") },
+    { id: "ms-d13", label: "Vcut Green", srp: 10, img: imgUrl("variants/ms-d13.jpg") },
+    { id: "ms-d14", label: "Oishi Prawn Crackers (alt)", srp: 10, img: imgUrl("variants/ms-d14.jpg") },
+    { id: "ms-d15", label: "Piattos", srp: 10, img: imgUrl("variants/ms-d15.jpg") },
+    { id: "ms-d16", label: "LaCh", srp: 10, img: imgUrl("variants/ms-d16.jpg") },
+    { id: "ms-d17", label: "Pancit Canton", srp: 10, img: imgUrl("variants/ms-d17.jpg") },
+    { id: "ms-d18", label: "Pancit Canton Yellow", srp: 10, img: imgUrl("variants/ms-d18.jpg") },
+    { id: "ms-d19", label: "Lucky Me Noodles", srp: 10, img: imgUrl("variants/ms-d19.jpg") },
+    { id: "ms-d20", label: "Bulalo Noodles", srp: 10, img: imgUrl("variants/ms-d20.jpg") },
+    { id: "ms-d21", label: "Spicy Noodles Black", srp: 10, img: imgUrl("variants/ms-d21.jpg") },
+    { id: "ms-d22", label: "Chiz Curls", srp: 10, img: imgUrl("variants/ms-d22.jpg") },
+    { id: "ms-d23", label: "Ri-Che", srp: 10, img: imgUrl("variants/ms-d23.jpg") },
+    { id: "ms-d24", label: "Vcut Purple", srp: 10, img: imgUrl("variants/ms-d24.jpg") },
+    { id: "ms-d25", label: "Vcut Orange", srp: 10, img: imgUrl("variants/ms-d25.jpg") },
+    { id: "ms-d26", label: "Pancit Canton Yellow Pack", srp: 10, img: imgUrl("variants/ms-d26.jpg") },
+    { id: "ms-d27", label: "Buldak Style Noodles", srp: 10, img: imgUrl("variants/ms-d27.jpg") },
+    { id: "ms-d28", label: "Crackers Red Pack", srp: 10, img: imgUrl("variants/ms-d28.jpg") },
+    { id: "ms-d29", label: "Mr. Chips", srp: 10, img: imgUrl("variants/ms-d29.jpg") },
+    { id: "ms-d30", label: "Cheez-It", srp: 10, img: imgUrl("variants/ms-d30.jpg") },
+    { id: "ms-3", label: "Bundle of 3 Designs", srp: 25, img: imgUrl("variants/ms-3.jpg") },
   ] },
   { id: "aquaflaskk", sec: "Accessories", name: "AquaFlask Cuties Keychain", note: "11 pastel colors", img: imgUrl("aquaflask_keychain.jpg"), optLabel: "Choose color", vars: [
     { id: "afk-sea", label: "Sea Salt", srp: 49, img: imgUrl("variants/afk-sea.jpg") },
-    { id: "afk-lav", label: "Lavender", srp: 49 },
-    { id: "afk-pnk", label: "Blush Pink", srp: 49, img: imgUrl("variants/afk-pnk.jpg") },
-    { id: "afk-mnt", label: "Mint", srp: 49 },
-    { id: "afk-oth", label: "Other Color (note in WA)", srp: 49 },
+    { id: "afk-sor", label: "Sorbet Pink", srp: 49, img: imgUrl("variants/afk-sor.jpg") },
+    { id: "afk-esp", label: "Espresso", srp: 49, img: imgUrl("variants/afk-esp.jpg") },
+    { id: "afk-mag", label: "Magenta", srp: 49, img: imgUrl("variants/afk-mag.jpg") },
+    { id: "afk-snd", label: "Sand", srp: 49, img: imgUrl("variants/afk-snd.jpg") },
+    { id: "afk-pnk", label: "Blush", srp: 49, img: imgUrl("variants/afk-pnk.jpg") },
+    { id: "afk-pbl", label: "Pacific Blue", srp: 49, img: imgUrl("variants/afk-pbl.jpg") },
+    { id: "afk-aqua", label: "Aquamarine", srp: 49, img: imgUrl("variants/afk-aqua.jpg") },
+    { id: "afk-per", label: "Periwinkle", srp: 49, img: imgUrl("variants/afk-per.jpg") },
+    { id: "afk-ame", label: "Amethyst", srp: 49, img: imgUrl("variants/afk-ame.jpg") },
+    { id: "afk-bal", label: "Ballet Pink", srp: 49, img: imgUrl("variants/afk-bal.jpg") },
   ] },
   { id: "toteclassic", sec: "Accessories", name: "Trader Joe's Canvas Tote (Classic)", note: "Viral tita tote bag", img: imgUrl("trader_joes_classic.jpg"), optLabel: "Choose size & color", badge: "Tita's Pick ⭐", vars: [
     { id: "tjc-mg", label: "Mini 34cm – Green", srp: 55, img: imgUrl("variants/tjc-mg.jpg") },
     { id: "tjc-mb", label: "Mini 34cm – Blue", srp: 55, img: imgUrl("variants/tjc-mb.jpg") },
     { id: "tjc-mr", label: "Mini 34cm – Red", srp: 55, img: imgUrl("variants/tjc-mr.jpg") },
-    { id: "tjc-lp", label: "Large 51cm – Purple", srp: 75, img: imgUrl("variants/tjc-lp.jpg") },
+    { id: "tjc-mlp", label: "Large 51cm – Purple", srp: 75, img: imgUrl("variants/tjc-mlp.jpg") },
+    { id: "tjc-mk", label: "Mini 34cm – Black", srp: 55 },
+    { id: "tjc-mp", label: "Mini 34cm – Purple", srp: 55 },
+    { id: "tjc-mdp", label: "Mini 34cm – Deep Purple", srp: 55 },
+    { id: "tjc-lb", label: "Large 51cm – Blue", srp: 75 },
+    { id: "tjc-lg", label: "Large 51cm – Green", srp: 75 },
   ] },
   { id: "totestripe", sec: "Accessories", name: "Trader Joe's Canvas Tote (Pastel Stripe)", note: "Soft pastel stripe edition", img: imgUrl("trader_joes_stripe.jpg"), optLabel: "Choose size & color", badge: "Tita's Pick ⭐", vars: [
-    { id: "tjs-33k", label: "33cm – Khaki", srp: 59 },
-    { id: "tjs-33p", label: "33cm – Pink", srp: 59 },
-    { id: "tjs-33u", label: "33cm – Purple", srp: 59 },
-    { id: "tjs-33g", label: "33cm – Green", srp: 59 },
-    { id: "tjs-51k", label: "51cm – Khaki", srp: 79 },
-    { id: "tjs-51u", label: "51cm – Purple", srp: 79 },
-    { id: "tjs-51p", label: "51cm – Pink", srp: 79 },
+    { id: "tjs-33k", label: "33cm – Khaki", srp: 59, img: imgUrl("variants/tjs-33k.jpg") },
+    { id: "tjs-33p", label: "33cm – Pink", srp: 59, img: imgUrl("variants/tjs-33p.jpg") },
+    { id: "tjs-33u", label: "33cm – Purple", srp: 59, img: imgUrl("variants/tjs-33u.jpg") },
+    { id: "tjs-33g", label: "33cm – Green", srp: 59, img: imgUrl("variants/tjs-33g.jpg") },
+    { id: "tjs-51k", label: "51cm – Khaki", srp: 79, img: imgUrl("variants/tjs-51k.jpg") },
+    { id: "tjs-51u", label: "51cm – Purple", srp: 79, img: imgUrl("variants/tjs-51u.jpg") },
+    { id: "tjs-51p", label: "51cm – Pink", srp: 79, img: imgUrl("variants/tjs-51p.jpg") },
     { id: "tjs-51b", label: "51cm – Blue", srp: 79, img: imgUrl("variants/tjs-51b.jpg") },
-    { id: "tjs-51g", label: "51cm – Green", srp: 79 },
+    { id: "tjs-51g", label: "51cm – Green", srp: 79, img: imgUrl("variants/tjs-51g.jpg") },
   ] },
   { id: "tumbler", sec: "Accessories", name: "AquaFlask FlipSip Colorwave Tumbler", note: "Insulated stainless tumbler", img: imgUrl("aquaflask_tumbler.jpg"), optLabel: "Choose size & color", vars: [
-    { id: "tum-18", label: "18oz Butter Truffle", srp: 109 },
+    { id: "tum-18", label: "18oz Butter Truffle", srp: 109, img: imgUrl("variants/tum-18.jpg") },
     { id: "tum-14", label: "14oz Butter Truffle", srp: 109, img: imgUrl("variants/tum-14.jpg") },
-    { id: "tum-22", label: "22oz (5 colors)", srp: 119 },
-    { id: "tum-40s", label: "40oz Standard (10 colors)", srp: 139 },
-    { id: "tum-40p", label: "40oz Premium (Bloom/Gleam/Glow Up)", srp: 149, img: imgUrl("variants/tum-40p.jpg") },
+    { id: "tum-22-bloom", label: "22oz Bloom", srp: 119, img: imgUrl("variants/tum-22-bloom.jpg") },
+    { id: "tum-22-gleam", label: "22oz Gleam", srp: 119, img: imgUrl("variants/tum-22-gleam.jpg") },
+    { id: "tum-22-a", label: "22oz Grey", srp: 119, img: imgUrl("variants/tum-22-a.jpg") },
+    { id: "tum-22-b", label: "22oz Navy / Light Blue", srp: 119, img: imgUrl("variants/tum-22-b.jpg") },
+    { id: "tum-22-c", label: "22oz Green / Red", srp: 119, img: imgUrl("variants/tum-22-c.jpg") },
+    { id: "tum-40p-bloom", label: "40oz Premium Bloom", srp: 149, img: imgUrl("variants/tum-40p-bloom.jpg") },
+    { id: "tum-40p-gleam", label: "40oz Premium Gleam", srp: 149, img: imgUrl("variants/tum-40p-gleam.jpg") },
+    { id: "tum-40p-glow", label: "40oz Premium Glow Up", srp: 149, img: imgUrl("variants/tum-40p-glow.jpg") },
+    { id: "tum-40-01", label: "40oz Pink / Purple", srp: 139, img: imgUrl("variants/tum-40-01.jpg") },
+    { id: "tum-40-02", label: "40oz Black / Mauve", srp: 139, img: imgUrl("variants/tum-40-02.jpg") },
+    { id: "tum-40-03", label: "40oz Cyan / Aqua", srp: 139, img: imgUrl("variants/tum-40-03.jpg") },
+    { id: "tum-40-04", label: "40oz Blue / Maroon", srp: 139, img: imgUrl("variants/tum-40-04.jpg") },
+    { id: "tum-40-05", label: "40oz Blue / Black", srp: 139, img: imgUrl("variants/tum-40-05.jpg") },
+    { id: "tum-40-06", label: "40oz Purple / Magenta", srp: 139, img: imgUrl("variants/tum-40-06.jpg") },
+    { id: "tum-40-07", label: "40oz White / Brown", srp: 139, img: imgUrl("variants/tum-40-07.jpg") },
+    { id: "tum-40-08", label: "40oz Black / Red", srp: 139, img: imgUrl("variants/tum-40-08.jpg") },
+    { id: "tum-40-09", label: "40oz Cream / Black", srp: 139, img: imgUrl("variants/tum-40-09.jpg") },
+    { id: "tum-40-10", label: "40oz Silver / Grey", srp: 139, img: imgUrl("variants/tum-40-10.jpg") },
   ] },
 ];
 
@@ -621,7 +675,7 @@ export default function App() {
     const q = singles[v.id] || 0;
     const inBoxCount = boxItems.filter((x) => x === v.id).length;
     return (
-      <div key={p.id} className="mc-card" style={{ ...card, padding: 10, minWidth: 0, overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "space-between", borderColor: (mode === "shop" ? q > 0 : inBoxCount > 0) ? C.gold : C.honey, borderWidth: (mode === "shop" ? q > 0 : inBoxCount > 0) ? 3 : 2 }}>
+      <div key={p.id} className="mc-card" style={{ ...card, padding: 10, minWidth: 0, overflow: "visible", display: "flex", flexDirection: "column", justifyContent: "space-between", borderColor: (mode === "shop" ? q > 0 : inBoxCount > 0) ? C.gold : C.honey, borderWidth: (mode === "shop" ? q > 0 : inBoxCount > 0) ? 3 : 2 }}>
         <div>
           <div style={{ position: "relative", borderRadius: 16, overflow: "hidden", background: C.cream, marginBottom: 8 }}>
             <img src={v.img || p.img} alt={p.name + " — " + v.label} loading="lazy" decoding="async" style={IMG_STYLE} />
@@ -634,15 +688,32 @@ export default function App() {
           {p.vars.length > 4 ? (
             <div style={{ marginTop: 6 }}>
               <div style={{ fontSize: 9, fontWeight: 900, color: C.soft, marginBottom: 3 }}>{p.optLabel}</div>
-              <div style={{ position: "relative" }}>
+              <div style={{ position: "relative", minWidth: 0, maxWidth: "100%" }}>
                 <button type="button" aria-label={p.optLabel} aria-expanded={openSelect === p.id} onClick={() => setOpenSelect(openSelect === p.id ? null : p.id)} style={{ width: "100%", maxWidth: "100%", minWidth: 0, boxSizing: "border-box", background: C.cream, color: C.ink, border: "2px solid " + C.gold, borderRadius: 12, padding: "7px 8px", fontFamily: FONT, fontWeight: 800, fontSize: 12, display: "flex", alignItems: "center", gap: 6, textAlign: "left", cursor: "pointer" }}>
-                  <span style={{ flex: 1, minWidth: 0, whiteSpace: "normal", lineHeight: 1.25 }}>{v.label}</span>
-                  <span aria-hidden="true">{openSelect === p.id ? "▲" : "▼"}</span>
+                  <span style={{ flex: 1, minWidth: 0, whiteSpace: "normal", overflowWrap: "anywhere", wordBreak: "break-word", lineHeight: 1.25 }}>{v.label}</span>
+                  <span aria-hidden="true" style={{ flexShrink: 0 }}>{openSelect === p.id ? "▲" : "▼"}</span>
                 </button>
                 {openSelect === p.id ? (
-                  <div role="listbox" aria-label={p.optLabel} style={{ marginTop: 4, background: C.white, border: "2px solid " + C.gold, borderRadius: 12, overflow: "hidden" }}>
+                  <div
+                    role="listbox"
+                    aria-label={p.optLabel}
+                    className="mc-variant-list"
+                    style={{
+                      marginTop: 4,
+                      background: C.white,
+                      border: "2px solid " + C.gold,
+                      borderRadius: 12,
+                      maxHeight: "min(220px, 42vh)",
+                      overflowX: "hidden",
+                      overflowY: "auto",
+                      WebkitOverflowScrolling: "touch",
+                      overscrollBehavior: "contain",
+                      minWidth: 0,
+                      maxWidth: "100%",
+                    }}
+                  >
                     {p.vars.map((x) => (
-                      <button key={x.id} type="button" role="option" aria-selected={x.id === v.id} onClick={() => { setChosenVar({ ...chosenVar, [p.id]: x.id }); setOpenSelect(null); }} style={{ display: "block", width: "100%", textAlign: "left", background: x.id === v.id ? C.butter : C.white, color: C.ink, border: "none", borderBottom: "1px solid rgba(91,70,54,.08)", padding: "7px 8px", fontFamily: FONT, fontWeight: 800, fontSize: 11, cursor: "pointer", whiteSpace: "normal", lineHeight: 1.25 }}>
+                      <button key={x.id} type="button" role="option" aria-selected={x.id === v.id} onClick={() => { setChosenVar({ ...chosenVar, [p.id]: x.id }); setOpenSelect(null); }} style={{ display: "block", width: "100%", maxWidth: "100%", minWidth: 0, boxSizing: "border-box", textAlign: "left", background: x.id === v.id ? C.butter : C.white, color: C.ink, border: "none", borderBottom: "1px solid rgba(91,70,54,.08)", padding: "7px 8px", fontFamily: FONT, fontWeight: 800, fontSize: 11, cursor: "pointer", whiteSpace: "normal", overflowWrap: "anywhere", wordBreak: "break-word", lineHeight: 1.25 }}>
                         {x.label} · {x.srp} AED
                       </button>
                     ))}
