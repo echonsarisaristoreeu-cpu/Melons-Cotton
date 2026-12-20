@@ -867,7 +867,7 @@ export default function App() {
             <Melon size={34} animate={false} />
             <div style={{ flex: 1, fontSize: 11, fontWeight: 800, lineHeight: 1.25 }}>{say}</div>
             <div style={{ textAlign: "right", flexShrink: 0 }}>
-              <div style={{ fontSize: 10, fontWeight: 800, color: C.soft }}>{boxItems.length > 0 ? tier.name + " (" + boxItems.length + ")" : "Cart"}{singlesCount > 0 ? " + " + singlesCount + " single" : ""}</div>
+              <div style={{ fontSize: 10, fontWeight: 800, color: C.soft }}>{boxItems.length > 0 ? tier.name + " (" + boxItems.length + ")" : "Cart"}{addonsCount > 0 ? " + " + addonsCount + " extra" : ""}{shopSinglesCount > 0 ? " + " + shopSinglesCount + " single" : ""}</div>
               <div style={{ fontSize: 16, fontWeight: 900 }}>{grandTotal} AED</div>
               {member ? <div style={{ fontSize: 9, fontWeight: 900, color: C.soft }}>✈️ +{earnedMiles} miles</div> : null}
             </div>
@@ -928,7 +928,7 @@ export default function App() {
             ) : null}
 
             {boxStep === 2 ? (
-              <div>
+              <div style={{ paddingBottom: 72 }}>
                 <div style={{ ...card, marginBottom: 12, borderColor: tier.ribbon, borderWidth: 3, position: "sticky", top: 8, zIndex: 6 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 8 }}>
                     <button className="mc-btn" onClick={() => goBoxStep(1)} style={btn(C.cream, { padding: "6px 10px", fontSize: 11 })}>← Change Box</button>
@@ -946,8 +946,10 @@ export default function App() {
                     <button className="mc-btn" onClick={() => fillCurated(tier)} style={btn(C.white, { flex: 1, padding: "7px 8px", fontSize: 11 })}>✨ Auto-fill Curated Picks</button>
                     <button className="mc-btn" onClick={() => setBoxItems([])} style={btn(C.cream, { padding: "7px 10px", fontSize: 11 })}>Clear</button>
                   </div>
+                </div>
+                <div style={{ ...card, marginBottom: 12, borderColor: tier.ribbon }}>
                   {boxItems.length > 0 ? (
-                    <div style={{ marginTop: 8 }}>
+                    <div>
                       {boxItems.map((vid, idx) => {
                         const info = VMAP[vid];
                         if (!info) return null;
@@ -960,7 +962,7 @@ export default function App() {
                       })}
                     </div>
                   ) : (
-                    <div style={{ marginTop: 8, fontSize: 11, color: C.soft, fontWeight: 700 }}>Tap "+ Box" on main items below. Add-Ons wait until the next step.</div>
+                    <div style={{ fontSize: 11, color: C.soft, fontWeight: 700 }}>Tap "+ Box" on main items below. Add-Ons wait until the next step.</div>
                   )}
                 </div>
 
@@ -997,7 +999,7 @@ export default function App() {
             ) : null}
 
             {boxStep === 3 ? (
-              <div>
+              <div style={{ paddingBottom: 72 }}>
                 <div style={{ ...card, marginBottom: 12, background: C.butter, borderColor: C.gold, borderWidth: 3 }}>
                   <button className="mc-btn" onClick={() => goBoxStep(2)} style={btn(C.white, { padding: "6px 10px", fontSize: 11, marginBottom: 8 })}>← Back to Box</button>
                   <div style={{ fontSize: 16, fontWeight: 900, marginBottom: 4 }}>Want to Add Little Extras? ✨</div>
@@ -1009,7 +1011,7 @@ export default function App() {
                 </div>
                 <div style={{ position: "sticky", bottom: 8, zIndex: 7 }}>
                   <button className="mc-btn" onClick={() => goBoxStep(4)} style={btn(C.gold, { width: "100%", padding: "12px 14px", fontSize: 14, color: C.white })}>
-                    {addonsCount > 0 ? "Continue to Checkout → · " + addonsCount + " extras · " + addonsTotal + " AED" : "Skip & Checkout →"}
+                    {addonsCount > 0 ? "Continue to Checkout → · " + addonsCount + " extra" + (addonsCount === 1 ? "" : "s") + " · " + addonsTotal + " AED" : "Skip & Checkout →"}
                   </button>
                 </div>
               </div>
