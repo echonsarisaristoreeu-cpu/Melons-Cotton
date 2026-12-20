@@ -32,6 +32,7 @@ interface Prod {
   optLabel: string;
   japan?: boolean;
   badge?: "Tita's Pick ⭐" | "Best value";
+  addon?: boolean;
   vars: Var[];
 }
 interface BoxTier {
@@ -52,10 +53,10 @@ interface BoxTier {
 
 const PRODUCTS: Prod[] = [
   // === FOOD (sorted by min SRP) ===
-  { id: "yema", sec: "Food", name: "Yema Tower (Single Piece)", note: "Golden sweet milk candy cone (40g)", img: imgUrl("yema_tower.jpg"), optLabel: "Option", badge: "Tita's Pick ⭐", vars: [
+  { id: "yema", sec: "Food", name: "Yema Tower (Single Piece)", note: "Golden sweet milk candy cone (40g)", img: imgUrl("yema_tower.jpg"), optLabel: "Option", badge: "Tita's Pick ⭐", addon: true, vars: [
     { id: "yema-1", label: "1 pc", srp: 5 },
   ] },
-  { id: "pepero", sec: "Food", name: "Lotte Pepero", note: "Korean biscuit sticks", img: imgUrl("lotte_pepero.jpg"), optLabel: "Choose flavor", vars: [
+  { id: "pepero", sec: "Food", name: "Lotte Pepero", note: "Korean biscuit sticks", img: imgUrl("lotte_pepero.jpg"), optLabel: "Choose flavor", addon: true, vars: [
     { id: "pep-orig", label: "Original 47g", srp: 9, img: imgUrl("variants/pep-orig.jpg") },
     { id: "pep-fill", label: "Choco Filled 50g", srp: 9, img: imgUrl("variants/pep-fill.jpg") },
     { id: "pep-cook", label: "Choco Cookie", srp: 10, img: imgUrl("variants/pep-cook.jpg") },
@@ -94,10 +95,10 @@ const PRODUCTS: Prod[] = [
     { id: "po-1", label: "190g pack", srp: 22 },
   ] },
   { id: "meijinut", sec: "Food", name: "Meiji Nut Chocolates", note: "Almond & Macadamia boxes", img: imgUrl("meiji_nut_choco.jpg"), optLabel: "Choose flavor", japan: true, badge: "Tita's Pick ⭐", vars: [
-    { id: "mn-alm", label: "Almond 88g", srp: 22, img: imgUrl("variants/mn-alm.jpg") },
+    { id: "mn-alm", label: "Classic Almond 88g", srp: 22, img: imgUrl("variants/mn-alm.jpg") },
     { id: "mn-mac", label: "Macadamia 64g", srp: 22, img: imgUrl("variants/mn-mac.jpg") },
     { id: "mn-mat", label: "Almond Matcha", srp: 29, img: imgUrl("variants/mn-mat.jpg") },
-    { id: "mn-cac", label: "Scented Cacao", srp: 29 },
+    { id: "mn-cac", label: "Scented Cacao", srp: 29, img: imgUrl("variants/mn-cac.jpg") },
   ] },
   { id: "tuyo", sec: "Food", name: "Tuyo de Capiz 100g", note: "Capiz pasalubong dried fish", img: imgUrl("tuyo_de_capiz.jpg"), optLabel: "Option", vars: [
     { id: "tuyo-1", label: "100g", srp: 22 },
@@ -246,7 +247,7 @@ const PRODUCTS: Prod[] = [
   ] },
 
   // === ACCESSORIES (sorted by min SRP) ===
-  { id: "chicha", sec: "Accessories", name: "Witty Memes Chicha Keychain", note: "Funny Pinoy meme charm (Design #1–#14)", img: imgUrl("witty_memes_keychain.jpg"), optLabel: "Choose design", badge: "Best value", vars: [
+  { id: "chicha", sec: "Accessories", name: "Witty Memes Chicha Keychain", note: "Funny Pinoy meme charm (Design #1–#14)", img: imgUrl("witty_memes_keychain.jpg"), optLabel: "Choose design", badge: "Best value", addon: true, vars: [
     { id: "ch-1", label: "Pota-to", srp: 7, img: imgUrl("variants/ch-1.jpg") },
     { id: "ch-2", label: "Sweet Yarn? Sanaol", srp: 7, img: imgUrl("variants/ch-2.jpg") },
     { id: "ch-3", label: "Chicka ni Mang Juan", srp: 7, img: imgUrl("variants/ch-3.jpg") },
@@ -262,13 +263,13 @@ const PRODUCTS: Prod[] = [
     { id: "ch-13", label: "Crispy Patayka", srp: 7, img: imgUrl("variants/ch-13.jpg") },
     { id: "ch-14", label: "Li-Chee", srp: 7, img: imgUrl("variants/ch-14.jpg") },
   ] },
-  { id: "omamori", sec: "Accessories", name: "Japanese-Style Omamori Lucky Charm", note: "New Year good luck amulet", img: imgUrl("omamori_charm.jpg"), optLabel: "Choose design", badge: "Best value", vars: [
+  { id: "omamori", sec: "Accessories", name: "Japanese-Style Omamori Lucky Charm", note: "New Year good luck amulet", img: imgUrl("omamori_charm.jpg"), optLabel: "Choose design", badge: "Best value", addon: true, vars: [
     { id: "oma-1", label: "Lucky Red", srp: 10, img: imgUrl("variants/oma-1.jpg") },
     { id: "oma-2", label: "Sakura Pink", srp: 10, img: imgUrl("variants/oma-2.jpg") },
     { id: "oma-3", label: "Fortune Blue", srp: 10, img: imgUrl("variants/oma-3.jpg") },
     { id: "oma-4", label: "Gold Cat", srp: 10, img: imgUrl("variants/oma-4.jpg") },
   ] },
-  { id: "minisnack", sec: "Accessories", name: "Mini Pinoy Snacks & Noodles Keychains", note: "28 designs · 10 AED each or 3 for 25 AED", img: imgUrl("mini_snack_keychains.jpg"), optLabel: "Choose design", badge: "Best value", vars: [
+  { id: "minisnack", sec: "Accessories", name: "Mini Pinoy Snacks & Noodles Keychains", note: "28 designs · 10 AED each or 3 for 25 AED", img: imgUrl("mini_snack_keychains.jpg"), optLabel: "Choose design", badge: "Best value", addon: true, vars: [
     { id: "ms-d01", label: "Cheese Ring", srp: 10, img: imgUrl("variants/ms-d01.jpg") },
     { id: "ms-d02", label: "Chippy", srp: 10, img: imgUrl("variants/ms-d02.jpg") },
     { id: "ms-d03", label: "Pillows", srp: 10, img: imgUrl("variants/ms-d03.jpg") },
@@ -315,15 +316,14 @@ const PRODUCTS: Prod[] = [
     { id: "afk-bal", label: "Ballet Pink", srp: 49, img: imgUrl("variants/afk-bal.jpg") },
   ] },
   { id: "toteclassic", sec: "Accessories", name: "Trader Joe's Canvas Tote (Classic)", note: "Viral tita tote bag", img: imgUrl("trader_joes_classic.jpg"), optLabel: "Choose size & color", badge: "Tita's Pick ⭐", vars: [
-    { id: "tjc-mg", label: "Mini 34cm – Green", srp: 55, img: imgUrl("variants/tjc-mg.jpg") },
-    { id: "tjc-mb", label: "Mini 34cm – Blue", srp: 55, img: imgUrl("variants/tjc-mb.jpg") },
-    { id: "tjc-mr", label: "Mini 34cm – Red", srp: 55, img: imgUrl("variants/tjc-mr.jpg") },
-    { id: "tjc-mlp", label: "Large 51cm – Purple", srp: 75, img: imgUrl("variants/tjc-mlp.jpg") },
-    { id: "tjc-mk", label: "Mini 34cm – Black", srp: 55 },
-    { id: "tjc-mp", label: "Mini 34cm – Purple", srp: 55 },
-    { id: "tjc-mdp", label: "Mini 34cm – Deep Purple", srp: 55 },
-    { id: "tjc-lb", label: "Large 51cm – Blue", srp: 75 },
-    { id: "tjc-lg", label: "Large 51cm – Green", srp: 75 },
+    { id: "tjc-mb",  label: "Mini 34cm – Blue",         srp: 55, img: imgUrl("variants/tjc-mb.jpg") },
+    { id: "tjc-mg",  label: "Mini 34cm – Green",        srp: 55, img: imgUrl("variants/tjc-mg.jpg") },
+    { id: "tjc-mr",  label: "Mini 34cm – Red",          srp: 55, img: imgUrl("variants/tjc-mr.jpg") },
+    { id: "tjc-mbp", label: "Mini 34cm – Black Purple", srp: 55, img: imgUrl("variants/tjc-mbp.jpg") },
+    { id: "tjc-mdp", label: "Mini 34cm – Deep Purple",  srp: 55, img: imgUrl("variants/tjc-mlp.jpg") },
+    { id: "tjc-lb",  label: "Large 51cm – Blue",        srp: 75, img: imgUrl("variants/tjc-mb.jpg") },
+    { id: "tjc-lg",  label: "Large 51cm – Green",       srp: 75, img: imgUrl("variants/tjc-mg.jpg") },
+    { id: "tjc-mlp", label: "Large 51cm – Purple",      srp: 75, img: imgUrl("variants/tjc-mlp.jpg") },
   ] },
   { id: "totestripe", sec: "Accessories", name: "Trader Joe's Canvas Tote (Pastel Stripe)", note: "Soft pastel stripe edition", img: imgUrl("trader_joes_stripe.jpg"), optLabel: "Choose size & color", badge: "Tita's Pick ⭐", vars: [
     { id: "tjs-33k", label: "33cm – Khaki", srp: 59, img: imgUrl("variants/tjs-33k.jpg") },
@@ -377,7 +377,7 @@ const BOX_TIERS: BoxTier[] = [
     discountPct: 0,
     milesMult: 2,
     freebies: "💌 Thank-you card + ⭐ cute sticker",
-    curated: ["kc-ori", "kk-str", "oma-1"],
+    curated: ["kc-ori", "kk-str", "kl-men"],
   },
   {
     id: "treat",
@@ -392,7 +392,7 @@ const BOX_TIERS: BoxTier[] = [
     discountPct: 0,
     milesMult: 2,
     freebies: "💌 Card + ⭐ sticker + 🎀 Large Scrunchie or 🖊️ Cartoon Gel Pen",
-    curated: ["tjs-33p", "cielo-1", "kc-lav", "kk-mat", "yema-1"],
+    curated: ["tjs-33p", "cielo-1", "kc-lav", "kk-mat", "phm-1"],
   },
   {
     id: "queen",
@@ -407,7 +407,7 @@ const BOX_TIERS: BoxTier[] = [
     discountPct: 5,
     milesMult: 2,
     freebies: "💌 Card + ⭐ sticker + 🖊️ Gel Pen + 🎀 Scrunchie + 🪙 2027 Lucky Coin",
-    curated: ["tjs-33p", "baop-rosy", "cielo-1", "kc-ori", "kk-str", "mn-alm", "hikw-1", "oma-2", "yema-1", "oi-choc"],
+    curated: ["tjs-33p", "baop-rosy", "cielo-1", "kc-ori", "kk-str", "mn-alm", "hikw-1", "vk-grp", "kl-men", "oi-choc"],
   },
 ];
 
@@ -424,7 +424,7 @@ const FAQS = [
   { q: "What are the delivery fees and options?", a: "Delivery only across the UAE (no meet-ups or pickup). Delivery is 20 AED for orders under 200 AED, and FREE for orders 200+ AED or any Tita Treat (5-item) or Queen (up to 10-item) box." },
   { q: "What does pre-order mean?", a: "We only buy what has been paid for before cut-off, sourced fresh from the Philippines (including authentic Japan-sourced treats & beauty). No dusty warehouse stock!" },
   { q: "Can I cancel or get a refund?", a: "Orders cannot be cancelled after cut-off (Sun, Dec 27) because your items are purchased immediately. If any item sells out with our supplier, you choose an instant refund for that item or a swap." },
-  { q: "How do Budol Boxes work?", a: "Every item counts as 1! Pick 3 items for a Lite Box (card & sticker), 5 items for a Tita Treat Box (FREE delivery + scrunchie or gel pen), or up to 10 items for a Queen Box (FREE delivery + 5% OFF + ALL freebies + 2x Budol Miles)." },
+  { q: "How do Budol Boxes work?", a: "Every main item counts as 1! Pick 3 items for a Lite Box (card & sticker), 5 items for a Tita Treat Box (FREE delivery + scrunchie or gel pen), or up to 10 items for a Queen Box (FREE delivery + 5% OFF + ALL freebies + 2x Budol Miles). After filling your box, you can add Little Extras (Yema, Pepero, keychains, omamori) — those treats and trinkets do not use up box slots." },
   { q: "How do Budol Miles work?", a: "Members Only (free sign-up!). Earn 1 mile per 10 AED on orders of 50+ AED, and 2x miles on Budol Boxes. Redeem from 50 miles = 10 AED off (1 redemption per order). Miles expire after 2 seasons and then reset." },
 ];
 
@@ -467,6 +467,8 @@ function Pill(props: { bg: string; children: ReactNode; style?: CSSProperties })
 export default function App() {
   const [tab, setTab] = useState<"boxes" | "shop" | "miles" | "faq">("boxes");
   const [secFilter, setSecFilter] = useState<"All" | Sec>("All");
+  const [shopAddonsOnly, setShopAddonsOnly] = useState(false);
+  const [boxStep, setBoxStep] = useState<1 | 2 | 3 | 4>(1);
   const [tierId, setTierId] = useState<"lite" | "treat" | "queen">("treat");
   const [boxItems, setBoxItems] = useState<string[]>([]);
   const [singles, setSingles] = useState<Record<string, number>>({});
@@ -500,8 +502,14 @@ export default function App() {
 
   // Singles math
   const singleKeys = Object.keys(singles).filter((k) => singles[k] > 0 && VMAP[k]);
-  const singlesTotal = singleKeys.reduce((acc, k) => acc + singles[k] * VMAP[k].v.srp, 0);
-  const singlesCount = singleKeys.reduce((acc, k) => acc + singles[k], 0);
+  const addonKeys = singleKeys.filter((k) => VMAP[k].p.addon);
+  const shopSingleKeys = singleKeys.filter((k) => !VMAP[k].p.addon);
+  const addonsTotal = addonKeys.reduce((acc, k) => acc + singles[k] * VMAP[k].v.srp, 0);
+  const addonsCount = addonKeys.reduce((acc, k) => acc + singles[k], 0);
+  const shopSinglesTotal = shopSingleKeys.reduce((acc, k) => acc + singles[k] * VMAP[k].v.srp, 0);
+  const shopSinglesCount = shopSingleKeys.reduce((acc, k) => acc + singles[k], 0);
+  const singlesTotal = addonsTotal + shopSinglesTotal;
+  const singlesCount = addonsCount + shopSinglesCount;
 
   const subtotal = boxNet + singlesTotal;
   const milesOff = member && redeemMiles && memberBalance >= 50 && subtotal >= 10 ? 10 : 0;
@@ -517,13 +525,35 @@ export default function App() {
   const singleMiles = member && afterMiles >= 50 && singlesTotal > 0 ? Math.floor(singlesTotal / 10) : 0;
   const earnedMiles = boxMiles + singleMiles;
 
+  function scrollToTop() {
+    topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function goBoxStep(step: 1 | 2 | 3 | 4) {
+    setBoxStep(step);
+    setOpenSelect(null);
+    scrollToTop();
+  }
+
+  function startBox(t: BoxTier) {
+    setTierId(t.id);
+    setBoxItems((prev) => prev.filter((vid) => VMAP[vid] && !VMAP[vid].p.addon).slice(0, t.maxItems));
+    setSay("Building your " + t.name + " " + t.emoji + " — pick " + t.minItems + (t.maxItems > t.minItems ? "–" + t.maxItems : "") + " main items!");
+    goBoxStep(2);
+  }
+
   function addBoxItem(vid: string) {
+    const info = VMAP[vid];
+    if (info?.p.addon) {
+      setSay("Little Extras don't fill box slots — add them on the next step ✿");
+      return;
+    }
     if (boxItems.length >= tier.maxItems) {
       setSay("Your " + tier.name + " is full (" + tier.maxItems + " items)! Switch to a bigger box or remove one ✿");
       return;
     }
     setBoxItems([...boxItems, vid]);
-    const info = VMAP[vid];
     if (info) setSay("✓ Added " + info.p.name + " (" + info.v.srp + " AED) to your " + tier.name + "!");
   }
 
@@ -535,7 +565,7 @@ export default function App() {
 
   function fillCurated(t: BoxTier) {
     setTierId(t.id);
-    setBoxItems(t.curated.slice(0, t.maxItems));
+    setBoxItems(t.curated.filter((vid) => VMAP[vid] && !VMAP[vid].p.addon).slice(0, t.maxItems));
     setSay("✨ Tita's Curated " + t.name + " filled! Swap any item you like.");
   }
 
@@ -560,15 +590,25 @@ export default function App() {
     if (boxDiscount > 0) waLines.push("  Queen 5% Off: -" + boxDiscount + " AED");
     if (boxQualified) waLines.push("  Freebies: " + tier.freebies);
   }
-  if (singleKeys.length > 0) {
+  if (addonKeys.length > 0) {
+    waLines.push("");
+    waLines.push("✨ Little Extras (Add-Ons):");
+    addonKeys.forEach((k) => {
+      const info = VMAP[k];
+      waLines.push("  - " + info.p.name + " (" + info.v.label + ") x" + singles[k] + " = " + info.v.srp * singles[k] + " AED");
+    });
+    waLines.push("  Add-Ons subtotal: " + addonsTotal + " AED");
+  }
+  if (shopSingleKeys.length > 0) {
     waLines.push("");
     waLines.push("🛍️ Single Items:");
-    singleKeys.forEach((k) => {
+    shopSingleKeys.forEach((k) => {
       const info = VMAP[k];
       waLines.push("  - " + info.p.name + " (" + info.v.label + ") x" + singles[k] + " = " + info.v.srp * singles[k] + " AED");
     });
   }
   waLines.push("");
+  waLines.push("Subtotal: " + subtotal + " AED");
   if (milesOff > 0) waLines.push("✈️ Budol Miles Redeemed (50 miles): -10 AED");
   waLines.push("🚚 Delivery: " + (delivery === 0 ? "FREE" : delivery + " AED"));
   waLines.push("💰 Total: " + grandTotal + " AED");
@@ -593,7 +633,18 @@ export default function App() {
       group: "box",
     });
   });
-  singleKeys.forEach((k) => {
+  addonKeys.forEach((k) => {
+    const info = VMAP[k];
+    invoiceLines.push({
+      name: info.p.name,
+      variant: "Add-On · " + info.v.label,
+      qty: singles[k],
+      unitPrice: info.v.srp,
+      lineTotal: info.v.srp * singles[k],
+      group: "addon",
+    });
+  });
+  shopSingleKeys.forEach((k) => {
     const info = VMAP[k];
     invoiceLines.push({
       name: info.p.name,
@@ -626,7 +677,8 @@ export default function App() {
     } : null,
     lines: invoiceLines,
     boxRaw: boxRawTotal,
-    singlesTotal,
+    singlesTotal: shopSinglesTotal,
+    addonsTotal,
     milesOff,
     delivery,
     shippingLabel,
@@ -680,6 +732,7 @@ export default function App() {
           <div style={{ position: "relative", borderRadius: 16, overflow: "hidden", background: C.cream, marginBottom: 8 }}>
             <img src={v.img || p.img} alt={p.name + " — " + v.label} loading="lazy" decoding="async" style={IMG_STYLE} />
             {p.badge ? <div style={{ position: "absolute", top: 6, left: 6 }}><Pill bg={p.badge.includes("Pick") ? C.butter : C.honey}>{p.badge}</Pill></div> : null}
+            {p.addon ? <div style={{ position: "absolute", top: 6, right: 6 }}><Pill bg={C.pink}>Add-On</Pill></div> : null}
             {p.japan ? <div style={{ position: "absolute", bottom: 6, right: 6 }}><Pill bg={C.white} style={{ border: "1px solid " + C.gold }}>Sourced from Japan 🇯🇵</Pill></div> : null}
           </div>
           <div style={{ fontSize: 13, fontWeight: 900, lineHeight: 1.2 }}>{p.name}</div>
@@ -836,91 +889,189 @@ export default function App() {
         {/* TAB 1: BUDOL BOX BUILDER */}
         {tab === "boxes" ? (
           <div>
-            <div style={{ fontSize: 15, fontWeight: 900, marginBottom: 4 }}>Build Your Own Budol Box 🎀</div>
-            <div style={{ fontSize: 11, color: C.soft, fontWeight: 700, marginBottom: 10 }}>Every item counts as 1! Pick your tier, add any items you love, and unlock perks automatically.</div>
-
-            {/* 3 TIER CARDS */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 10, marginBottom: 12 }}>
-              {BOX_TIERS.map((t) => {
-                const active = t.id === tierId;
-                return (
-                  <div key={t.id} style={{ ...card, position: "relative", borderColor: active ? C.ink : t.ribbon, borderWidth: active ? 3 : 2, background: active ? C.butter : C.white }}>
-                    <div style={{ position: "absolute", top: 10, right: 8, background: t.ribbon, fontSize: 10, fontWeight: 900, padding: "3px 12px", borderRadius: 999 }}>🎀 {t.ribbonName}</div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                      <div style={{ width: 46, height: 46, borderRadius: 16, background: t.ribbon, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24 }}>{t.emoji}</div>
-                      <div>
-                        <div style={{ fontSize: 16, fontWeight: 900 }}>{t.name} {active ? "✓" : ""}</div>
-                        <div style={{ fontSize: 11, fontWeight: 800, color: C.soft }}>{t.tag}</div>
+            {boxStep === 1 ? (
+              <div>
+                <div style={{ fontSize: 15, fontWeight: 900, marginBottom: 4 }}>Pick Your Box 🎀</div>
+                <div style={{ fontSize: 11, color: C.soft, fontWeight: 700, marginBottom: 10 }}>Step 1 of 4 · Choose a Budol Box, then fill it with main items. Little Extras come after and never use up box slots.</div>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 10, marginBottom: 12 }}>
+                  {BOX_TIERS.map((t) => (
+                    <div
+                      key={t.id}
+                      className="mc-card"
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => startBox(t)}
+                      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); startBox(t); } }}
+                      style={{ ...card, position: "relative", borderColor: t.ribbon, borderWidth: 2, background: C.white, cursor: "pointer" }}
+                    >
+                      <div style={{ position: "absolute", top: 10, right: 8, background: t.ribbon, fontSize: 10, fontWeight: 900, padding: "3px 12px", borderRadius: 999 }}>🎀 {t.ribbonName}</div>
+                      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                        <div style={{ width: 46, height: 46, borderRadius: 16, background: t.ribbon, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24 }}>{t.emoji}</div>
+                        <div>
+                          <div style={{ fontSize: 16, fontWeight: 900 }}>{t.name}</div>
+                          <div style={{ fontSize: 11, fontWeight: 800, color: C.soft }}>{t.tag}</div>
+                        </div>
                       </div>
-                    </div>
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginTop: 8 }}>
-                      <Pill bg={C.white}>{t.freebies}</Pill>
-                      {t.freeShip ? <Pill bg={C.honey}>🚚 FREE Delivery</Pill> : null}
-                      {t.discountPct > 0 ? <Pill bg={C.gold} style={{ color: C.white }}>✨ {t.discountPct}% OFF</Pill> : null}
-                      <Pill bg={C.sky}>✈️ {t.milesMult}x Budol Miles</Pill>
-                    </div>
-                    <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
-                      <button className="mc-btn" onClick={() => { setTierId(t.id); if (boxItems.length > t.maxItems) setBoxItems(boxItems.slice(0, t.maxItems)); setSay("Switched to " + t.name + " " + t.emoji); }} style={btn(t.ribbon, { flex: 1, padding: "8px 10px", fontSize: 12 })}>
-                        {active ? "Selected ✓" : "Choose " + t.name}
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginTop: 8 }}>
+                        <Pill bg={C.white}>{t.freebies}</Pill>
+                        {t.freeShip ? <Pill bg={C.honey}>🚚 FREE Delivery</Pill> : null}
+                        {t.discountPct > 0 ? <Pill bg={C.gold} style={{ color: C.white }}>✨ {t.discountPct}% OFF</Pill> : null}
+                        <Pill bg={C.sky}>✈️ {t.milesMult}x Budol Miles</Pill>
+                      </div>
+                      <button className="mc-btn" onClick={(e) => { e.stopPropagation(); startBox(t); }} style={btn(t.ribbon, { width: "100%", marginTop: 10, padding: "10px 12px", fontSize: 13 })}>
+                        Build This Box
                       </button>
-                      <button className="mc-btn" onClick={() => fillCurated(t)} style={btn(C.white, { flex: 1, padding: "8px 10px", fontSize: 12 })}>
-                        ✨ Tita's Curated Box
-                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            {boxStep === 2 ? (
+              <div>
+                <div style={{ ...card, marginBottom: 12, borderColor: tier.ribbon, borderWidth: 3, position: "sticky", top: 8, zIndex: 6 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 8 }}>
+                    <button className="mc-btn" onClick={() => goBoxStep(1)} style={btn(C.cream, { padding: "6px 10px", fontSize: 11 })}>← Change Box</button>
+                    <div style={{ textAlign: "right" }}>
+                      <div style={{ fontWeight: 900, fontSize: 13 }}>{tier.emoji} {tier.name}</div>
+                      <div style={{ fontSize: 11, fontWeight: 800, color: C.soft }}>{boxItems.length} / {tier.maxItems} items</div>
                     </div>
                   </div>
-                );
-              })}
-            </div>
+                  <div style={{ display: "flex", gap: 4, marginBottom: 8 }}>
+                    {Array.from({ length: tier.maxItems }).map((_, idx) => (
+                      <div key={idx} style={{ flex: 1, height: 9, borderRadius: 999, background: idx < boxItems.length ? tier.ribbon : C.cream, border: "1px solid rgba(91,70,54,.14)" }} />
+                    ))}
+                  </div>
+                  <div style={{ display: "flex", gap: 8 }}>
+                    <button className="mc-btn" onClick={() => fillCurated(tier)} style={btn(C.white, { flex: 1, padding: "7px 8px", fontSize: 11 })}>✨ Auto-fill Curated Picks</button>
+                    <button className="mc-btn" onClick={() => setBoxItems([])} style={btn(C.cream, { padding: "7px 10px", fontSize: 11 })}>Clear</button>
+                  </div>
+                  {boxItems.length > 0 ? (
+                    <div style={{ marginTop: 8 }}>
+                      {boxItems.map((vid, idx) => {
+                        const info = VMAP[vid];
+                        if (!info) return null;
+                        return (
+                          <div key={idx} style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8, fontSize: 11, fontWeight: 800, padding: "3px 0", borderBottom: "1px dashed rgba(91,70,54,.12)" }}>
+                            <span style={{ minWidth: 0, flex: 1 }}>{idx + 1}. {info.p.name} ({info.v.label})</span>
+                            <span style={{ flexShrink: 0, whiteSpace: "nowrap" }}>{info.v.srp} AED <button onClick={() => removeBoxItem(idx)} style={{ background: "none", border: "none", color: "#B5543A", fontWeight: 900, cursor: "pointer", marginLeft: 4 }}>✕</button></span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div style={{ marginTop: 8, fontSize: 11, color: C.soft, fontWeight: 700 }}>Tap "+ Box" on main items below. Add-Ons wait until the next step.</div>
+                  )}
+                </div>
 
-            {/* LIVE BOX TRAY */}
-            <div style={{ ...card, marginBottom: 12, borderColor: tier.ribbon, borderWidth: 3 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-                <div style={{ fontWeight: 900, fontSize: 14 }}>{tier.emoji} Your {tier.name} ({boxItems.length}/{tier.maxItems} items)</div>
-                {boxItems.length > 0 ? <button className="mc-btn" onClick={() => setBoxItems([])} style={btn(C.cream, { padding: "3px 10px", fontSize: 10 })}>Clear</button> : null}
+                <div style={{ display: "flex", gap: 5, flexWrap: "wrap", marginBottom: 10 }}>
+                  {(["Food", "Beauty", "Health", "Accessories", "All"] as const).map((s) => (
+                    <button key={s} onClick={() => setSecFilter(s)} style={chip(secFilter === s)}>{s}</button>
+                  ))}
+                </div>
+
+                {visibleSecs.map((sec) => {
+                  const items = PRODUCTS.filter((p) => p.sec === sec && !p.addon);
+                  if (items.length === 0) return null;
+                  return (
+                    <div key={sec} style={{ marginBottom: 14 }}>
+                      <div style={{ fontSize: 14, fontWeight: 900, marginBottom: 8 }}>{sec === "Food" ? "🍡" : sec === "Beauty" ? "💄" : sec === "Health" ? "🍵" : "🎀"} {sec}</div>
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
+                        {items.map((p) => renderProductCard(p, "box"))}
+                      </div>
+                    </div>
+                  );
+                })}
+
+                <div style={{ position: "sticky", bottom: 8, zIndex: 7, marginTop: 8 }}>
+                  <button
+                    className="mc-btn"
+                    disabled={!boxQualified}
+                    onClick={() => { if (boxQualified) goBoxStep(3); }}
+                    style={btn(boxQualified ? tier.ribbon : C.cream, { width: "100%", padding: "12px 14px", fontSize: 14, opacity: boxQualified ? 1 : 0.7, cursor: boxQualified ? "pointer" : "not-allowed" })}
+                  >
+                    {boxQualified ? "Next: Little Extras →" : "Add " + (tier.minItems - boxItems.length) + " more to continue"}
+                  </button>
+                </div>
               </div>
-              <div style={{ display: "flex", gap: 4, marginBottom: 8 }}>
-                {Array.from({ length: tier.maxItems }).map((_, idx) => (
-                  <div key={idx} style={{ flex: 1, height: 9, borderRadius: 999, background: idx < boxItems.length ? tier.ribbon : C.cream, border: "1px solid rgba(91,70,54,.14)" }} />
-                ))}
+            ) : null}
+
+            {boxStep === 3 ? (
+              <div>
+                <div style={{ ...card, marginBottom: 12, background: C.butter, borderColor: C.gold, borderWidth: 3 }}>
+                  <button className="mc-btn" onClick={() => goBoxStep(2)} style={btn(C.white, { padding: "6px 10px", fontSize: 11, marginBottom: 8 })}>← Back to Box</button>
+                  <div style={{ fontSize: 16, fontWeight: 900, marginBottom: 4 }}>Want to Add Little Extras? ✨</div>
+                  <div style={{ fontSize: 12, fontWeight: 800, lineHeight: 1.4 }}>These small treats & trinkets don't use up your box slots — add as many as you like!</div>
+                  <div style={{ fontSize: 11, color: C.soft, fontWeight: 700, marginTop: 6 }}>{addonsCount > 0 ? addonsCount + " extra" + (addonsCount === 1 ? "" : "s") + " · " + addonsTotal + " AED" : "Optional · skip if you like"}</div>
+                </div>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10, marginBottom: 12 }}>
+                  {PRODUCTS.filter((p) => p.addon).map((p) => renderProductCard(p, "shop"))}
+                </div>
+                <div style={{ position: "sticky", bottom: 8, zIndex: 7 }}>
+                  <button className="mc-btn" onClick={() => goBoxStep(4)} style={btn(C.gold, { width: "100%", padding: "12px 14px", fontSize: 14, color: C.white })}>
+                    {addonsCount > 0 ? "Continue to Checkout → · " + addonsCount + " extras · " + addonsTotal + " AED" : "Skip & Checkout →"}
+                  </button>
+                </div>
               </div>
-              {boxItems.length === 0 ? (
-                <div style={{ fontSize: 11, color: C.soft, fontWeight: 700 }}>Tap "+ Box" on any item below, or tap "✨ Tita's Curated Box" above!</div>
-              ) : (
-                <div>
+            ) : null}
+
+            {boxStep === 4 ? (
+              <div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10, gap: 8 }}>
+                  <button className="mc-btn" onClick={() => goBoxStep(3)} style={btn(C.cream, { padding: "6px 10px", fontSize: 11 })}>← Back to Little Extras</button>
+                  <div style={{ fontSize: 15, fontWeight: 900 }}>Review & Checkout 🧾</div>
+                </div>
+                <div style={{ ...card, marginBottom: 10, borderColor: tier.ribbon, borderWidth: 3 }}>
+                  <div style={{ fontWeight: 900, fontSize: 14, marginBottom: 6 }}>{tier.emoji} Your Box Items ({boxItems.length})</div>
                   {boxItems.map((vid, idx) => {
                     const info = VMAP[vid];
                     if (!info) return null;
                     return (
-                      <div key={idx} style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8, fontSize: 11, fontWeight: 800, padding: "4px 0", borderBottom: "1px dashed rgba(91,70,54,.12)" }}>
-                        <span style={{ minWidth: 0, flex: 1 }}>{idx + 1}. {info.p.name} ({info.v.label})</span>
-                        <span style={{ flexShrink: 0, whiteSpace: "nowrap" }}>{info.v.srp} AED <button onClick={() => removeBoxItem(idx)} style={{ background: "none", border: "none", color: "#B5543A", fontWeight: 900, cursor: "pointer", marginLeft: 4 }}>✕</button></span>
+                      <div key={idx} style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 11, fontWeight: 800, padding: "4px 0", borderBottom: "1px dashed rgba(91,70,54,.12)" }}>
+                        <span>{idx + 1}. {info.p.name} ({info.v.label})</span>
+                        <span style={{ whiteSpace: "nowrap" }}>{info.v.srp} AED</span>
                       </div>
                     );
                   })}
                   <div style={{ marginTop: 8, fontSize: 12, fontWeight: 900 }}>
-                    {boxDiscount > 0 ? <div>Queen 5% Off: −{boxDiscount} AED</div> : null}
-                    <div>Box Total: {boxNet} AED {boxQualified ? "· Perks Unlocked! 🎉" : "· Add " + (tier.minItems - boxItems.length) + " more to unlock " + tier.name + " perks"}</div>
+                    <div style={{ display: "flex", justifyContent: "space-between" }}><span>Box subtotal</span><span>{boxRawTotal} AED</span></div>
+                    {boxDiscount > 0 ? <div style={{ display: "flex", justifyContent: "space-between", color: "#4E8B42" }}><span>Queen {tier.discountPct}% Off</span><span>−{boxDiscount} AED</span></div> : null}
+                    <div style={{ display: "flex", justifyContent: "space-between" }}><span>Box total</span><span>{boxNet} AED</span></div>
                   </div>
                 </div>
-              )}
-            </div>
-
-            {/* SECTION FILTER PILLS */}
-            <div style={{ display: "flex", gap: 5, flexWrap: "wrap", marginBottom: 10 }}>
-              {(["Food", "Beauty", "Health", "Accessories", "All"] as const).map((s) => (
-                <button key={s} onClick={() => setSecFilter(s)} style={chip(secFilter === s)}>{s}</button>
-              ))}
-            </div>
-
-            {/* PRODUCT GRID FOR BOX */}
-            {visibleSecs.map((sec) => (
-              <div key={sec} style={{ marginBottom: 14 }}>
-                <div style={{ fontSize: 14, fontWeight: 900, marginBottom: 8 }}>{sec === "Food" ? "🍡" : sec === "Beauty" ? "💄" : sec === "Health" ? "🍵" : "🎀"} {sec}</div>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
-                  {PRODUCTS.filter((p) => p.sec === sec).map((p) => renderProductCard(p, "box"))}
+                <div style={{ ...card, marginBottom: 10, background: C.butter, borderColor: C.gold }}>
+                  <div style={{ fontWeight: 900, fontSize: 14, marginBottom: 6 }}>✨ Little Extras (Add-Ons)</div>
+                  {addonKeys.length === 0 ? (
+                    <div style={{ fontSize: 11, color: C.soft, fontWeight: 700 }}>No little extras added.</div>
+                  ) : (
+                    addonKeys.map((k) => {
+                      const info = VMAP[k];
+                      return (
+                        <div key={k} style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 11, fontWeight: 800, padding: "4px 0", borderBottom: "1px dashed rgba(91,70,54,.12)" }}>
+                          <span>{info.p.name} ({info.v.label}) ×{singles[k]}</span>
+                          <span style={{ whiteSpace: "nowrap" }}>{info.v.srp * singles[k]} AED</span>
+                        </div>
+                      );
+                    })
+                  )}
+                  {addonsCount > 0 ? <div style={{ marginTop: 8, fontSize: 12, fontWeight: 900, display: "flex", justifyContent: "space-between" }}><span>Add-Ons subtotal</span><span>{addonsTotal} AED</span></div> : null}
                 </div>
+                {shopSinglesCount > 0 ? (
+                  <div style={{ ...card, marginBottom: 10 }}>
+                    <div style={{ fontWeight: 900, fontSize: 14, marginBottom: 6 }}>🛍️ Single Items ({shopSinglesCount})</div>
+                    {shopSingleKeys.map((k) => {
+                      const info = VMAP[k];
+                      return (
+                        <div key={k} style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 11, fontWeight: 800, padding: "4px 0", borderBottom: "1px dashed rgba(91,70,54,.12)" }}>
+                          <span>{info.p.name} ({info.v.label}) ×{singles[k]}</span>
+                          <span style={{ whiteSpace: "nowrap" }}>{info.v.srp * singles[k]} AED</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : null}
               </div>
-            ))}
+            ) : null}
           </div>
         ) : null}
 
@@ -931,10 +1082,18 @@ export default function App() {
             <div style={{ fontSize: 11, color: C.soft, fontWeight: 700, marginBottom: 8 }}>Sorted by price in each section. Free delivery from 200 AED (or build a Tita Treat / Queen box!).</div>
             <div style={{ display: "flex", gap: 5, flexWrap: "wrap", marginBottom: 10 }}>
               {(["Food", "Beauty", "Health", "Accessories", "All"] as const).map((s) => (
-                <button key={s} onClick={() => setSecFilter(s)} style={chip(secFilter === s)}>{s}</button>
+                <button key={s} onClick={() => { setShopAddonsOnly(false); setSecFilter(s); }} style={chip(!shopAddonsOnly && secFilter === s)}>{s}</button>
               ))}
+              <button onClick={() => setShopAddonsOnly(true)} style={chip(shopAddonsOnly)}>Add-Ons</button>
             </div>
-            {visibleSecs.map((sec) => (
+            {shopAddonsOnly ? (
+              <div style={{ marginBottom: 14 }}>
+                <div style={{ fontSize: 14, fontWeight: 900, marginBottom: 8 }}>✨ Add-Ons</div>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
+                  {PRODUCTS.filter((p) => p.addon).map((p) => renderProductCard(p, "shop"))}
+                </div>
+              </div>
+            ) : visibleSecs.map((sec) => (
               <div key={sec} style={{ marginBottom: 14 }}>
                 <div style={{ fontSize: 14, fontWeight: 900, marginBottom: 8 }}>{sec === "Food" ? "🍡" : sec === "Beauty" ? "💄" : sec === "Health" ? "🍵" : "🎀"} {sec}</div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
@@ -1019,6 +1178,7 @@ export default function App() {
         ) : null}
 
         {/* FREE DELIVERY PROGRESS BAR + ORDER SUMMARY + WHATSAPP BUTTON */}
+        {tab !== "boxes" || boxStep === 4 ? (
         <div style={{ ...card, marginTop: 14, borderColor: C.gold, borderWidth: 3 }}>
           <div style={{ fontSize: 14, fontWeight: 900, marginBottom: 6 }}>🧾 Your Order Summary</div>
           <div style={{ background: C.cream, borderRadius: 14, padding: "8px 10px", marginBottom: 8 }}>
@@ -1032,8 +1192,11 @@ export default function App() {
           </div>
 
           <div style={{ fontSize: 12, fontWeight: 800, lineHeight: 1.6 }}>
-            {boxItems.length > 0 ? <div style={{ display: "flex", justifyContent: "space-between" }}><span>{tier.emoji} {tier.name} ({boxItems.length} items)</span><span>{boxNet} AED</span></div> : null}
-            {singlesCount > 0 ? <div style={{ display: "flex", justifyContent: "space-between" }}><span>🛍️ Single Items ({singlesCount})</span><span>{singlesTotal} AED</span></div> : null}
+            {boxItems.length > 0 ? <div style={{ display: "flex", justifyContent: "space-between" }}><span>{tier.emoji} {tier.name} ({boxItems.length} items)</span><span>{boxRawTotal} AED</span></div> : null}
+            {boxDiscount > 0 ? <div style={{ display: "flex", justifyContent: "space-between", color: "#4E8B42" }}><span>Queen {tier.discountPct}% Off</span><span>−{boxDiscount} AED</span></div> : null}
+            {addonsCount > 0 ? <div style={{ display: "flex", justifyContent: "space-between" }}><span>✨ Little Extras ({addonsCount})</span><span>{addonsTotal} AED</span></div> : null}
+            {shopSinglesCount > 0 ? <div style={{ display: "flex", justifyContent: "space-between" }}><span>🛍️ Single Items ({shopSinglesCount})</span><span>{shopSinglesTotal} AED</span></div> : null}
+            <div style={{ display: "flex", justifyContent: "space-between" }}><span>Subtotal</span><span>{subtotal} AED</span></div>
             {milesOff > 0 ? <div style={{ display: "flex", justifyContent: "space-between", color: "#4E8B42" }}><span>✈️ Budol Miles (50 pts)</span><span>−10 AED</span></div> : null}
             <div style={{ display: "flex", justifyContent: "space-between" }}><span>🚚 UAE Delivery</span><span>{delivery === 0 ? "FREE" : delivery + " AED"}</span></div>
             <div style={{ display: "flex", justifyContent: "space-between", borderTop: "2px solid " + C.ink, marginTop: 6, paddingTop: 6, fontSize: 18, fontWeight: 900 }}>
@@ -1057,6 +1220,7 @@ export default function App() {
             Pre-order only · Full payment via Bank Transfer, Ziina or GCash before Sun, Dec 27 · UAE Delivery Jan 5–6, 2027.
           </div>
         </div>
+        ) : null}
 
       </div>
     </div>

@@ -41,7 +41,7 @@ export interface InvoiceLine {
   qty: number;
   unitPrice: number;
   lineTotal: number;
-  group: "box" | "single";
+  group: "box" | "single" | "addon";
 }
 
 export interface InvoiceBoxInfo {
@@ -62,6 +62,7 @@ export interface InvoicePayload {
   lines: InvoiceLine[];
   boxRaw: number;
   singlesTotal: number;
+  addonsTotal: number;
   milesOff: number;
   delivery: number;
   shippingLabel: string;
@@ -237,7 +238,9 @@ function measureInvoiceHeight(doc: InvoiceDocument, measure: CanvasRenderingCont
   y += 24;
   if (doc.box) y += 32;
   if (doc.box && doc.box.discountAed > 0) y += 32;
+  if (doc.addonsTotal > 0) y += 32;
   if (doc.singlesTotal > 0) y += 32;
+  if (doc.box || doc.addonsTotal > 0 || doc.singlesTotal > 0) y += 32;
   if (doc.milesOff > 0) y += 32;
   y += 32; // delivery
   y += 88; // total due
@@ -445,7 +448,12 @@ function drawInvoice(doc: InvoiceDocument, logo: HTMLImageElement, ctx: CanvasRe
   if (doc.box && doc.box.discountAed > 0) {
     totals.push(["Queen " + doc.box.discountPct + "% off", "−" + doc.box.discountAed + " AED", INVOICE_COLORS.leaf]);
   }
+  if (doc.addonsTotal > 0) totals.push(["Little Extras (Add-Ons)", doc.addonsTotal + " AED", INVOICE_COLORS.cocoa]);
   if (doc.singlesTotal > 0) totals.push(["Single items", doc.singlesTotal + " AED", INVOICE_COLORS.cocoa]);
+  if (doc.box || doc.addonsTotal > 0 || doc.singlesTotal > 0) {
+    const itemsSubtotal = (doc.box ? doc.boxRaw - doc.box.discountAed : 0) + doc.addonsTotal + doc.singlesTotal;
+    totals.push(["Subtotal", itemsSubtotal + " AED", INVOICE_COLORS.cocoa]);
+  }
   if (doc.milesOff > 0) totals.push(["Budol Miles (50 pts)", "−" + doc.milesOff + " AED", INVOICE_COLORS.leaf]);
   totals.push(["UAE Delivery · " + doc.shippingLabel, doc.delivery === 0 ? "FREE" : doc.delivery + " AED", INVOICE_COLORS.cocoa]);
 
@@ -631,7 +639,9 @@ export function buildPrintInvoiceHtml(doc: InvoiceDocument): string {
     <section class="card">
       ${doc.box ? `<div class="row"><span>${escapeHtml(doc.box.tierName)}</span><b>${doc.boxRaw} AED</b></div>` : ""}
       ${doc.box && doc.box.discountAed > 0 ? `<div class="row"><span>Queen ${doc.box.discountPct}% off</span><b>−${doc.box.discountAed} AED</b></div>` : ""}
+      ${doc.addonsTotal > 0 ? `<div class="row"><span>Little Extras (Add-Ons)</span><b>${doc.addonsTotal} AED</b></div>` : ""}
       ${doc.singlesTotal > 0 ? `<div class="row"><span>Single items</span><b>${doc.singlesTotal} AED</b></div>` : ""}
+      ${doc.box || doc.addonsTotal > 0 || doc.singlesTotal > 0 ? `<div class="row"><span>Subtotal</span><b>${(doc.box ? doc.boxRaw - doc.box.discountAed : 0) + doc.addonsTotal + doc.singlesTotal} AED</b></div>` : ""}
       ${doc.milesOff > 0 ? `<div class="row"><span>Budol Miles</span><b>−${doc.milesOff} AED</b></div>` : ""}
       <div class="row"><span>UAE Delivery · ${escapeHtml(doc.shippingLabel)}</span><b>${doc.delivery === 0 ? "FREE" : doc.delivery + " AED"}</b></div>
     </section>
