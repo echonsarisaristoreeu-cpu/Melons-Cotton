@@ -629,7 +629,28 @@ export default function App() {
         {/* HEADER */}
         <div style={{ position: "relative", backgroundImage: "radial-gradient(rgba(201,169,110,.28) 2px, transparent 2.5px), linear-gradient(160deg," + C.honey + "," + C.cream + " 72%)", backgroundSize: "18px 18px, 100% 100%", borderRadius: 24, padding: "18px 14px 14px", textAlign: "center" }}>
           <div style={{ display: "flex", justifyContent: "center" }}><Melon size={72} /></div>
-          <div style={{ fontSize: 26, fontWeight: 900, letterSpacing: -0.5, marginTop: 6 }}>Melons <span style={{ color: C.gold }}>&</span> Cotton</div>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, marginTop: 8, minWidth: 0 }}>
+            <img
+              src={imgUrl("melons-cotton-logo.jpg")}
+              alt="Melons & Cotton logo"
+              width={56}
+              height={56}
+              decoding="async"
+              style={{
+                width: "clamp(44px, 12vw, 56px)",
+                height: "clamp(44px, 12vw, 56px)",
+                borderRadius: "50%",
+                objectFit: "cover",
+                objectPosition: "center",
+                flexShrink: 0,
+                display: "block",
+                background: "#F7A8C8",
+                border: "2px solid " + C.white,
+                boxShadow: "0 3px 10px rgba(91,70,54,.16), 0 0 0 1.5px rgba(201,169,110,.42)",
+              }}
+            />
+            <div style={{ fontSize: "clamp(20px, 6vw, 26px)", fontWeight: 900, letterSpacing: -0.5, lineHeight: 1.1, textAlign: "left", minWidth: 0 }}>Melons <span style={{ color: C.gold }}>&</span> Cotton</div>
+          </div>
           <div style={{ fontSize: 13, fontWeight: 800, color: C.soft }}>✿ Tita's Budol Finds ✿</div>
           <div style={{ display: "inline-block", marginTop: 8, background: C.white, border: "2px dotted " + C.gold, borderRadius: 999, padding: "4px 14px", fontSize: 13, fontWeight: 900 }}>🎆 Start 2027 with a budol 🍀</div>
         </div>
