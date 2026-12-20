@@ -45,3 +45,9 @@ a {
 #root {
   overflow-x: clip;
 }
+
+@media print {
+  body {
+    background: #fff;
+  }
+}
